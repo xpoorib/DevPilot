@@ -108,8 +108,8 @@ jobs:
             grep -E '^ {2}[A-Z]' tests.log | head -40 | while IFS= read -r msg; do
               echo "::error title=assertion::${msg}"
             done
-            grep -E 'Missing|No such file|FileSystemException|does not exist' tests.log | head -10 | while IFS= read -r msg; do
-              echo "::error title=io::${msg}"
+            grep -E 'Missing|No such file|FileSystemException|does not exist|unreadable document|type .* is not a subtype|Null check operator' tests.log | head -12 | while IFS= read -r msg; do
+              echo "::error title=cause::${msg}"
             done
             echo "::error title=test summary::$(grep -c '\[E\]' tests.log) failing; $(tail -3 tests.log | tr '\n' ' ')"
             exit 1

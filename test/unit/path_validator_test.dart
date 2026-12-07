@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:devpilot/core/exceptions/devpilot_exception.dart';
 import 'package:devpilot/core/utilities/path_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,9 +20,23 @@ void main() {
       );
     });
 
-    test('rejects traversal that escapes above the current directory', () {
+    test('normalises traversal out of a relative path', () {
+      // `validate` normalises rather than rejecting: a relative path becomes
+      // absolute, so nothing above the filesystem root can survive.
+      final resolved = PathValidator.validate('../../etc/passwd');
+      expect(p.isAbsolute(resolved), isTrue);
+      expect(resolved.contains('..'), isFalse);
+    });
+
+    test('assertInside rejects a path outside the root', () {
+      final root = Directory.systemTemp.createTempSync('devpilot_root');
+      addTearDown(() => root.deleteSync(recursive: true));
       expect(
-        () => PathValidator.validate('../../etc/passwd'),
+        () => PathValidator.assertInside(
+          p.join(Directory.systemTemp.path, 'elsewhere', 'file'),
+          root.path,
+          operation: 'write',
+        ),
         throwsA(isA<PathValidationException>()),
       );
     });

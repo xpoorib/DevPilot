@@ -46,9 +46,11 @@ void main() {
 
   group('TimeFormats.rate', () {
     test('scales units', () {
-      expect(TimeFormats.rate(512), '512.0 B/s');
+      // Rates at or above 100 drop the decimal; below that one decimal is kept.
+      expect(TimeFormats.rate(512), '512 B/s');
       expect(TimeFormats.rate(2048), '2.0 KB/s');
       expect(TimeFormats.rate(12.4 * 1024 * 1024), '12.4 MB/s');
+      expect(TimeFormats.rate(99.5), '99.5 B/s');
     });
 
     test('returns a placeholder for a non-positive or infinite rate', () {

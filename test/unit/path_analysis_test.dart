@@ -57,11 +57,12 @@ void main() {
     });
 
     test('marks DevPilot-managed entries', () {
-      final separator = Platform.isWindows ? ';' : ':';
-      final analysis = analysePathValue(
-        <String>[r'C:\Users\me\AppData\Local\DevPilot\tools\nodejs\20.11.1'].join(separator),
-        EnvironmentScope.user,
-      );
+      // The entry must contain a ':' only as a separator, so a Windows drive
+      // letter is avoided on POSIX hosts where ':' splits the value.
+      final managed = Platform.isWindows
+          ? r'C:\Users\me\AppData\Local\DevPilot\tools\nodejs\20.11.1'
+          : '/home/me/.local/share/DevPilot/tools/nodejs/20.11.1';
+      final analysis = analysePathValue(managed, EnvironmentScope.user);
       expect(analysis.entries.single.isDevPilotManaged, isTrue);
     });
   });

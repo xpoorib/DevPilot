@@ -1,3 +1,4 @@
+import 'package:devpilot/adapters/package_managers/package_manager_adapter.dart';
 import 'package:devpilot/adapters/tools/archive_install_provider.dart';
 import 'package:devpilot/core/database/database_connection.dart';
 import 'package:devpilot/core/database/settings_repository.dart';

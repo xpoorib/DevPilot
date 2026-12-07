@@ -193,7 +193,7 @@ void main() {
     });
 
     test('mono text style uses the JetBrains Mono family', () {
-      final style = AppTheme.dark().textTheme.bodySmall!.mono(size: 13);
+      final style = AppTheme.dark().textTheme.mono(size: 13);
       expect(style.fontFamily, AppTheme.monoFamily);
       expect(style.fontSize, 13);
     });

@@ -134,3 +134,18 @@ the complete process output for that run.
 
 Both jobs pin Flutter 3.24.5. A change that only passes on a newer SDK should be
 avoided; if a newer API is required, bump the pin and both jobs together.
+
+Notes for anyone debugging CI:
+
+* Analysis fails on errors and warnings; lint infos are reported separately by an
+  advisory step so a formatting-only backlog cannot block a correctness fix.
+  Bring the tree to zero infos when you touch it.
+* Each of pub-get, analyze and test echoes its failure through a GitHub
+  annotation. Workflow logs are downloadable only from GitHub's result storage;
+  annotations come back through the checks API, which is enough to diagnose a
+  failure from a machine that cannot reach that storage.
+* The workflow deliberately has no `concurrency` group. A queued or cancelled
+  run sharing a group with the next push made CI appear to fail at startup with
+  zero jobs.
+* Actions minutes are consumed per run. Rapid successive pushes to the same
+  branch each start a run; batch a fix locally where you can.

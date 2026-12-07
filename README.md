@@ -236,6 +236,11 @@ cancellation, persistence), the PATH manager's backup/restore cycle, the
 installation coordinator's validation and overwrite guards, and the shared
 widget components under both themes.
 
+`flutter analyze` reports no errors or warnings. The test suite compiles and
+runs on the pinned SDK; the four failures the first real run surfaced were bugs
+in the tests and one real bug in PATH restore, all fixed. See
+[CHANGELOG.md](CHANGELOG.md) for the state of the build.
+
 ---
 
 ## Roadmap

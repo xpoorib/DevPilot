@@ -85,6 +85,29 @@ release checklist, not checked into `main`.
   development guide, supported tools matrix, adapter guide, roadmap, security
   policy, contributing guide.
 
+### Verification status
+
+The project was written without a local Dart/Flutter toolchain and then put
+through real CI for the first time. That first pass found and fixed:
+
+- `test ^1.25.8` was unsolvable against the pinned SDK's `test_api 0.7.2`.
+- Syntactically invalid Dart that no static reading caught: a C-style rest
+  parameter, `StreamController<?>`, a `sync*` generator returning `Stream`,
+  `namedGroup` on `Match`, duplicate members in const sets, a `const`
+  constructor referencing runtime colours, PowerShell `$null` interpolated as
+  Dart, and two `implements` classes missing a concrete interface member.
+- Missing declarations: `inMemoryDatabasePath`, a `CancellationTokenLike`
+  visible from the adapter base, `PointerDeviceKind`, `FlutterError`.
+- An unused-member and dead-code sweep of roughly forty analyzer warnings.
+- Four test failures: two tests were wrong about the product (`git` is
+  mutating by design; base64 padding is normalised on decode), one test harness
+  ignored the theme it passed, and one genuine bug — restoring a backup taken
+  before PATH existed threw instead of deleting the variable.
+
+`flutter analyze` is clean. The suite compiles and executes; the final state of
+the full test run is recorded in the repository's CI history rather than
+asserted here.
+
 ### Known limitations
 
 - Windows binaries are produced by CI and by the documented release procedure;

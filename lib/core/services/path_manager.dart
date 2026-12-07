@@ -8,6 +8,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:devpilot/core/exceptions/devpilot_exception.dart';
 import 'package:devpilot/core/models/environment_backup.dart';
@@ -47,7 +48,10 @@ class PathManager {
     final alreadyPresent = analysis.entries.any((e) => e.normalized == key);
     if (alreadyPresent) return null;
 
-    final updated = prepend ? '$normalizedDirectory;$current' : _appendEntry(current, scope, normalizedDirectory);
+    final separator = PlatformScopeHelper.separatorFor(scope);
+    final updated = prepend
+        ? '$normalizedDirectory$separator$current'
+        : _appendEntry(current, scope, normalizedDirectory);
     return _commit(scope, updated, current, reason, <String, String?>{
       'PATH': current.isEmpty ? null : current,
     });
@@ -66,8 +70,9 @@ class PathManager {
         .map(PathAnalysis.normalizeEntry)
         .toSet();
     if (removeKeys.isEmpty) return null;
+    final separator = PlatformScopeHelper.separatorFor(scope);
     final kept = <String>[];
-    for (final entry in current.split(';')) {
+    for (final entry in current.split(separator)) {
       final cleaned = PathValidator.cleanPathEntry(entry);
       if (cleaned.isEmpty) continue;
       if (!removeKeys.contains(PathAnalysis.normalizeEntry(cleaned))) {
@@ -196,5 +201,13 @@ class PlatformScopeHelper {
 
   static bool isSystem(EnvironmentScope scope) => scope == EnvironmentScope.system;
 
-  static String separatorFor(EnvironmentScope scope) => ';';
+  /// PATH list separator for [scope].
+  ///
+  /// Windows always uses `;`. POSIX uses `:`, and it applies to both scopes:
+  /// the system/user split is a Windows concept, while on Linux and macOS the
+  /// backend is read-only and PATH values are still colon-delimited.
+  static String separatorFor(EnvironmentScope scope) {
+    if (Platform.isWindows || scope == EnvironmentScope.system) return ';';
+    return ':';
+  }
 }

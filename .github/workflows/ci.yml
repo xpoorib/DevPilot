@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned so local builds, CI and releases agree on the toolchain.
+  # `3.24.5` resolves to Flutter commit dec2ee5c1f98f8e84a7d5380c05eb8a3d0a81668.
+  FLUTTER_VERSION: '3.24.5'
+
+jobs:
+  analyze-and-test:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Report toolchain versions
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Advisory until the tree has been formatted once by a machine with the
+      # SDK installed. It reports drift without blocking a correctness fix.
+      - name: Check formatting (advisory)
+        continue-on-error: true
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+
+      - name: Validate bundled manifests
+        run: python3 scripts/validate_manifests.py
+
+      - name: Run tests
+        run: flutter test --reporter expanded
+
+      - name: Upload test failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-diagnostics
+          path: |
+            **/failures/**
+            *.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build-windows:
+    name: Build Windows x64 (compile check)
+    runs-on: windows-latest
+    needs: analyze-and-test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+
+      - name: Build release
+        run: flutter build windows --release
+
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpilot-windows-x64-portable
+          path: build/windows/x64/runner/Release/
+          if-no-files-found: error
+          retention-days: 14

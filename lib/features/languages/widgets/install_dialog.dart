@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:devpilot/app/providers.dart';
+import 'package:devpilot/core/models/activity_log.dart';
 import 'package:devpilot/core/models/installation.dart';
 import 'package:devpilot/core/models/tool_manifest.dart';
 import 'package:devpilot/core/services/installation_coordinator.dart';

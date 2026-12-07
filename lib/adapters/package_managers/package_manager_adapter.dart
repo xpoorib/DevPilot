@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:devpilot/core/exceptions/devpilot_exception.dart';
+import 'package:devpilot/core/security/command_policy.dart';
 import 'package:devpilot/core/services/console_log.dart';
 import 'package:devpilot/core/services/process_runner.dart';
 
@@ -92,9 +93,31 @@ class PackageManagerAvailability {
 
 /// Base adapter with availability probing and command helpers.
 abstract class PackageManagerAdapter {
-  PackageManagerAdapter({required this.processRunner});
+  PackageManagerAdapter({
+    required this.processRunner,
+    this.policy = const CommandPolicy(),
+  });
 
   final ProcessRunner processRunner;
+
+  /// Enforced on every spawn, independently of [ProcessRunner]. Package ids and
+  /// versions come from manifests and user input, so the adapter validates the
+  /// final argument vector before any process starts.
+  final CommandPolicy policy;
+
+  /// Returns a policy-rejection result instead of spawning an unsafe command.
+  ProviderOperationResult? _rejectUnsafe(String executable, List<String> arguments) {
+    try {
+      policy.validateExecutable(executable);
+      policy.validateArguments(arguments);
+      return null;
+    } on DevPilotException catch (error) {
+      return ProviderOperationResult.failure(
+        id,
+        'The command was rejected by the DevPilot execution policy: ${error.message}',
+      );
+    }
+  }
 
   /// Stable id, e.g. `winget`.
   String get id;
@@ -241,6 +264,13 @@ abstract class PackageManagerAdapter {
     CancellationToken? cancellation,
     Duration timeout = const Duration(minutes: 20),
   }) async {
+    final rejection = _rejectUnsafe(executable, arguments);
+    if (rejection != null) {
+      log.error(rejection.message);
+      onProgress?.call(rejection.message);
+      return rejection;
+    }
+
     final started = DateTime.now();
     log.line('exec $executable ${arguments.join(' ')}');
     onProgress?.call('Starting $displayName…');

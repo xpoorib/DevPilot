@@ -10,6 +10,7 @@ import 'package:devpilot/app/providers.dart';
 import 'package:devpilot/core/exceptions/devpilot_exception.dart';
 import 'package:devpilot/core/models/installation.dart';
 import 'package:devpilot/core/models/project_profile.dart';
+import 'package:devpilot/core/services/profile_service.dart';
 import 'package:devpilot/core/utilities/time_formats.dart';
 import 'package:devpilot/features/project_profiles/widgets/profile_editor_dialog.dart';
 import 'package:devpilot/shared/components/status_badge.dart';

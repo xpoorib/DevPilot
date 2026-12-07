@@ -174,8 +174,19 @@ class Version implements Comparable<Version> {
   bool operator ==(Object other) =>
       other is Version && compareTo(other) == 0;
 
+  /// Numeric parts with trailing zeros removed so that `2.0` and `2.0.0`
+  /// (which compare equal) also hash equally.
+  List<int> get _hashParts {
+    final parts = <int>[...numericParts];
+    while (parts.length > 1 && parts.last == 0) {
+      parts.removeLast();
+    }
+    return parts;
+  }
+
   @override
-  int get hashCode => Object.hashAll(numericParts) ^ preRelease.length.hashCode;
+  int get hashCode =>
+      Object.hash(Object.hashAll(_hashParts), Object.hashAll(preRelease));
 
   @override
   String toString() => raw;

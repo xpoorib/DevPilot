@@ -1,0 +1,99 @@
+# Changelog
+
+All notable changes are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[semantic versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Nothing yet. Candidates are tracked in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## [0.1.0] — initial development line
+
+The first complete vertical slice of the application. Everything listed here is
+implemented in this repository; Windows packaging is produced by CI and by the
+release checklist, not checked into `main`.
+
+### Added — platform and data
+
+- Flutter desktop application targeting Windows 10/11 x64, extensible to Linux
+  and macOS through a read-only environment backend.
+- SQLite persistence over `sqlite3` FFI with `sqlite3_flutter_libs`, schema
+  version 3, forward-only migrations and transactional writes.
+- Ten tables: installations, tools, installation history, activity logs, project
+  profiles, project version pins, settings, environment backups, download jobs and
+  version catalogue.
+- Composition root that constructs every service once and exposes it through
+  Riverpod providers.
+- Encrypted environment-backup vault with a locally generated 256-bit key.
+
+### Added — catalogue
+
+- 65 validated tool manifests: 22 languages, 11 SDKs and runtimes, 15 package
+  managers and 17 developer tools.
+- 25 framework definitions with ecosystem, prerequisites and official
+  installation instructions.
+- `scripts/validate_manifests.py` for offline validation in CI.
+- Command-policy allowlist covering every manifest-declared probe executable.
+
+### Added — services
+
+- Detection engine over executable probes, PATH lookups and registry keys, with
+  per-tool version extraction and no writes.
+- Installation coordinator with provider resolution, version validation,
+  duplicate-operation guards and no-overwrite protection.
+- Verified HTTP archive installer with HTTPS + host allowlist, mandatory SHA-256,
+  staging extraction and executable verification.
+- Package-manager adapters for winget, Chocolatey, Scoop, npm, pnpm, Yarn, pip,
+  uv, Poetry, Composer, Cargo, NuGet, Maven and Gradle, with a ten-minute
+  availability cache and policy enforcement on every spawn.
+- PATH manager with deduplication, missing-entry pruning, backups and restore.
+- Version service with managed, delegated and read-only switching strategies and
+  per-project marker writing.
+- Project profile service with validation, missing-dependency detection,
+  duplicate/import/export and six templates.
+- Diagnostics service covering PATH health, broken managed installs, version
+  conflicts, missing dependencies, toolchain prerequisites and manager
+  availability, with individually confirmed repairs.
+- Download queue with configurable concurrency, progress, cancel, retry, removal
+  and restart recovery.
+
+### Added — interface
+
+- Dark-first design system with a light theme, Inter and JetBrains Mono, and
+  design tokens exposed as a `ThemeExtension`.
+- Thirteen navigation sections: dashboard, languages, frameworks, SDKs and
+  runtimes, package managers, developer tools, version manager, environment
+  variables, project profiles, diagnostics, downloads, activity logs, settings.
+- Reusable components: status badges, surface cards, section headers, stat tiles,
+  distribution bars, empty states and a master/detail tool browser.
+- Install dialog with provider selection, command preview and live log tail;
+  verify dialog with real version probing.
+
+### Added — quality
+
+- Test suite spanning version comparison, PATH analysis, path and command policy,
+  the secret vault, the manifest schema and full catalogue, database migrations
+  and transactions, adapter arguments and policy rejection, download-queue
+  lifecycle, PATH backup/restore and coordinator guards, and component rendering
+  in both themes.
+- GitHub Actions workflow: format check, static analysis, manifest validation,
+  tests, then a Windows release build.
+- Documentation set: architecture, installation and release checklist,
+  development guide, supported tools matrix, adapter guide, roadmap, security
+  policy, contributing guide.
+
+### Known limitations
+
+- Windows binaries are produced by CI and by the documented release procedure;
+  no binary artefacts are committed.
+- Installation, PATH mutation and registry inspection are implemented against
+  Windows. On Linux and macOS the app runs with a read-only backend and reports
+  unsupported actions instead of simulating them.
+- TypeScript, JavaScript, C# and pip are detected but not installed, because they
+  ship inside another runtime; the UI explains this rather than offering a
+  misleading install button.
+- Docker Desktop and the JetBrains IDEs are detected and verified; their own
+  installers handle service and VM setup that DevPilot does not orchestrate.

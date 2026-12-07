@@ -183,6 +183,9 @@ class ProcessRunner {
     final lineSplitterStdout = const LineSplitter();
     final lineSplitterStderr = const LineSplitter();
 
+    // Both subscriptions are awaited to completion via `asFuture()` below, so
+    // the lint's "never cancelled" heuristic does not apply here.
+    // ignore: cancel_subscriptions
     final stdoutDone = process.stdout
         .transform(utf8.decoder)
         .transform(lineSplitterStdout)
@@ -199,6 +202,7 @@ class ProcessRunner {
       onStdout?.call(line);
     });
 
+    // ignore: cancel_subscriptions
     final stderrDone = process.stderr
         .transform(utf8.decoder)
         .transform(lineSplitterStderr)

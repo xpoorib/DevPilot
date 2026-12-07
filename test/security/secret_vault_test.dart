@@ -53,10 +53,34 @@ void main() {
       );
     });
 
-    test('rejects a tampered payload', () async {
+    test('rejects a tampered ciphertext', () async {
       final envelope = await vault.seal('secret');
-      final flipped = envelope.replaceRange(envelope.length - 2, envelope.length - 1, 'X');
-      await expectLater(vault.open(flipped), throwsA(isA<DevPilotException>()));
+      // Rewrite one character of the *ciphertext* segment. Flipping the final
+      // padding character would be a no-op: base64 decoding normalises it.
+      const prefix = 'dpv1:';
+      final parts = envelope.substring(prefix.length).split('.');
+      final ciphertext = parts[1];
+      final index = ciphertext.length ~/ 2;
+      final replacement = ciphertext[index] == 'A' ? 'B' : 'A';
+      final forged = ciphertext.replaceRange(index, index + 1, replacement);
+      await expectLater(
+        vault.open('$prefix${parts[0]}.$forged.${parts[2]}'),
+        throwsA(
+          isA<DevPilotException>().having((e) => e.code, 'code', 'devpilot.vault.integrity'),
+        ),
+      );
+    });
+
+    test('rejects a tampered authentication tag', () async {
+      final envelope = await vault.seal('secret');
+      const prefix = 'dpv1:';
+      final parts = envelope.substring(prefix.length).split('.');
+      final tag = parts[2];
+      final forged = (tag[0] == 'A' ? 'B' : 'A') + tag.substring(1);
+      await expectLater(
+        vault.open('$prefix${parts[0]}.${parts[1]}.$forged'),
+        throwsA(isA<DevPilotException>()),
+      );
     });
 
     test('rejects payloads without the version prefix', () async {

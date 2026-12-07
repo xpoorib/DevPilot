@@ -9,8 +9,14 @@ import 'package:flutter_test/flutter_test.dart';
 /// Wraps [child] in the real application theme so the components are exercised
 /// with the exact tokens production uses.
 Widget _host(Widget child, {Brightness brightness = Brightness.dark}) {
+  final theme = brightness == Brightness.dark ? AppTheme.dark() : AppTheme.light();
   return MaterialApp(
-    theme: brightness == Brightness.dark ? AppTheme.dark() : AppTheme.light(),
+    theme: theme,
+    darkTheme: theme,
+    // Pin the mode: the harness platform brightness must not override the
+    // theme under test, which is exactly what a light/dark assertion checks.
+    themeMode:
+        brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
     home: Scaffold(body: Center(child: child)),
   );
 }

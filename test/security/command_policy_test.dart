@@ -96,8 +96,16 @@ void main() {
     });
 
     test('leaves read-only probes alone', () {
-      for (final executable in <String>['node', 'python', 'where', 'reg', 'git']) {
+      for (final executable in <String>['node', 'python', 'where', 'reg', 'python.exe']) {
         expect(policy.isMutating(executable), isFalse, reason: executable);
+      }
+    });
+
+    test('treats version-control and shell binaries as mutating', () {
+      // `git` can rewrite the working tree and `powershell` can do anything, so
+      // both belong in the mutating set even though they are often read-only.
+      for (final executable in <String>['git', 'pwsh', r'C:\tools\git.exe']) {
+        expect(policy.isMutating(executable), isTrue, reason: executable);
       }
     });
   });

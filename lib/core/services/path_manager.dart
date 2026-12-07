@@ -174,10 +174,12 @@ class PathManager {
     final variables = <String, String?>{
       for (final entry in decoded.entries) entry.key: entry.value as String?,
     };
-    final pathValue = variables['PATH'];
-    if (pathValue == null) {
+    if (!variables.containsKey('PATH')) {
       throw const DatabaseException('The backup does not contain a PATH value.');
     }
+    // A null value is meaningful: it records that PATH did not exist before the
+    // change. Restoring that state means deleting the variable, not writing ''.
+    final pathValue = variables['PATH'];
     await environment.write(
       backup.scope,
       <String, String?>{'PATH': pathValue},

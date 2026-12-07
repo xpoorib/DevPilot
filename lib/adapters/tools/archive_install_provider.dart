@@ -26,6 +26,8 @@ import 'package:devpilot/core/services/console_log.dart';
 import 'package:devpilot/core/services/process_runner.dart';
 import 'package:devpilot/core/utilities/path_utils.dart';
 
+import 'package:devpilot/adapters/package_managers/package_manager_adapter.dart';
+
 /// Progress event for downloads.
 class DownloadProgress {
   const DownloadProgress({
@@ -523,9 +525,4 @@ class ArchiveInstallProvider {
     final random = Random();
     return List<int>.generate(6, (_) => random.nextInt(10)).join();
   }
-}
-
-/// Minimal cancellation contract shared by download and process helpers.
-abstract class CancellationTokenLike {
-  bool get isCancelled;
 }

@@ -455,10 +455,15 @@ class PackageRecord {
   final bool isInstalled;
 }
 
-/// Cooperative cancellation flag.
+/// Minimal cancellation contract shared by download and process helpers.
 ///
-/// Implements [CancellationTokenLike] so adapter- and service-level code can
-/// accept either this concrete token or any other implementation.
+/// Lives here (not in an adapter) so services and the queue can accept either
+/// this concrete token or their own implementation.
+abstract class CancellationTokenLike {
+  bool get isCancelled;
+}
+
+/// Cooperative cancellation flag.
 class CancellationToken implements CancellationTokenLike {
   bool _cancelled = false;
 

@@ -97,7 +97,7 @@ class _BootSplash extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
+            Text(
               'DevPilot',
               style: TextStyle(
                 fontFamily: AppTheme.sansFamily,
@@ -108,7 +108,7 @@ class _BootSplash extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Initialising the development environment…',
               style: TextStyle(
                 fontFamily: AppTheme.sansFamily,
@@ -117,7 +117,7 @@ class _BootSplash extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            const SizedBox(
+            SizedBox(
               width: 180,
               child: LinearProgressIndicator(
                 minHeight: 3,
@@ -157,10 +157,10 @@ class _BootError extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Row(
+                Row(
                   children: <Widget>[
                     Icon(Icons.error_outline_rounded, color: colors.danger),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 10),
                     Text(
                       'DevPilot could not start',
                       style: TextStyle(
@@ -175,7 +175,7 @@ class _BootError extends StatelessWidget {
                 const SizedBox(height: 14),
                 SelectableText(
                   '$error',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.monoFamily,
                     fontSize: 12,
                     height: 1.5,

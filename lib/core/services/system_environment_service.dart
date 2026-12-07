@@ -99,14 +99,20 @@ abstract class SystemEnvironmentService {
   Future<bool> isElevated();
 
   /// PATH entries visible to the running process (always available).
-  List<String> processPathEntries() {
-    final raw = Platform.environment['PATH'] ?? Platform.environment['Path'] ?? '';
-    return raw
-        .split(Platform.isWindows ? ';' : ':')
-        .map(PathValidator.cleanPathEntry)
-        .where((e) => e.isNotEmpty)
-        .toList(growable: false);
-  }
+  List<String> processPathEntries();
+}
+
+/// The PATH of the current process, parsed with [analysePathValue].
+///
+/// Shared by both backends; `implements` does not inherit default bodies, so
+/// each implementation forwards to this helper explicitly.
+List<String> _processPathEntriesImpl() {
+  final raw = Platform.environment['PATH'] ?? Platform.environment['Path'] ?? '';
+  return raw
+      .split(Platform.isWindows ? ';' : ':')
+      .map(PathValidator.cleanPathEntry)
+      .where((e) => e.isNotEmpty)
+      .toList(growable: false);
 }
 
 /// Shared PATH analysis logic so both backends behave identically.
@@ -162,6 +168,9 @@ class WindowsEnvironmentService implements SystemEnvironmentService {
 
   final ProcessRunner processRunner;
   final String powershellPath;
+
+  @override
+  List<String> processPathEntries() => _processPathEntriesImpl();
 
   @override
   bool get supportsMutation => true;
@@ -270,7 +279,7 @@ class WindowsEnvironmentService implements SystemEnvironmentService {
     for (final name in names) {
       lines.write(
         '[Environment]::SetEnvironmentVariable('
-        '${_psQuote(name)}, $null, ${_psQuote(_scopeName(scope))});\n',
+        '${_psQuote(name)}, \$null, ${_psQuote(_scopeName(scope))});\n',
       );
     }
     final result = await _runPowerShell(lines.toString());
@@ -315,6 +324,9 @@ class EnvironmentOverlayService implements SystemEnvironmentService {
       : _overrides = <String, String>{...?overrides};
 
   final Map<String, String> _overrides;
+
+  @override
+  List<String> processPathEntries() => _processPathEntriesImpl();
 
   @override
   bool get supportsMutation => false;

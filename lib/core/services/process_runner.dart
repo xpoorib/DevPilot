@@ -319,21 +319,27 @@ class ProcessSession {
   final ProcessSpec spec;
 
   /// Streams combined output lines.
-  Stream<String> get output sync* {
-    // Interleaving both streams keeps the log readable for the user.
+  ///
+  /// Returns a single-subscription stream that merges stdout and stderr and
+  /// closes when the process exits.
+  Stream<String> get output {
     final controller = StreamController<String>();
-    final stdoutSub = process.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen(
-          controller.add,
-        );
-    final stderrSub = process.stderr.transform(utf8.decoder).transform(const LineSplitter()).listen(
-          (line) => controller.add('[stderr] $line'),
-        );
-    process.exitCode.then((_) async {
-      await stdoutSub.cancel();
-      await stderrSub.cancel();
-      await controller.close();
-    });
-    yield* controller.stream;
+    final stdoutSub = process.stdout
+        .transform(utf8.decoder)
+        .transform(const LineSplitter())
+        .listen(controller.add);
+    final stderrSub = process.stderr
+        .transform(utf8.decoder)
+        .transform(const LineSplitter())
+        .listen((line) => controller.add('[stderr] $line'));
+    unawaited(
+      process.exitCode.then((_) async {
+        await stdoutSub.cancel();
+        await stderrSub.cancel();
+        await controller.close();
+      }),
+    );
+    return controller.stream;
   }
 
   Future<int> get exitCode => process.exitCode;

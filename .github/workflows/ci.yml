@@ -7,10 +7,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
+# No concurrency group: a queued or cancelled run must never silently swallow
+# the next push. CI here is short enough that parallel runs are harmless.
 env:
   # Pinned so local builds, CI and releases agree on the toolchain.
   # `3.24.5` resolves to Flutter commit dec2ee5c1f98f8e84a7d5380c05eb8a3d0a81668.

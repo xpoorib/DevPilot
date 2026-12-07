@@ -12,7 +12,6 @@ import 'package:devpilot/core/database/database_connection.dart';
 import 'package:devpilot/core/database/history_repository.dart';
 import 'package:devpilot/core/database/installation_repository.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
-import 'package:devpilot/core/models/activity_log.dart';
 import 'package:devpilot/core/models/installation.dart';
 import 'package:devpilot/core/models/tool_category.dart';
 import 'package:devpilot/core/models/tool_manifest.dart';

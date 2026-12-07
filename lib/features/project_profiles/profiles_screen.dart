@@ -24,7 +24,6 @@ class ProfilesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
     final theme = Theme.of(context);
     final profiles = ref.watch(profilesProvider);
     final container = ref.watch(containerProvider);

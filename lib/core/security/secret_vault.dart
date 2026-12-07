@@ -32,7 +32,6 @@ class SecretVault {
 
   static const int _keyLength = 32;
   static const int _nonceLength = 16;
-  static const int _tagLength = 32;
   static const String _prefix = 'dpv1:';
 
   Uint8List? _cachedKey;

@@ -16,7 +16,6 @@ import 'package:devpilot/core/models/tool_manifest.dart';
 import 'package:devpilot/core/services/path_manager.dart';
 import 'package:devpilot/core/services/system_environment_service.dart';
 import 'package:devpilot/core/utilities/path_utils.dart';
-import 'package:devpilot/core/utilities/version_comparator.dart';
 
 /// Package-manager availability used by the dependency checks.
 typedef PackageManagerProbe = Future<List<PackageManagerAvailabilityLike>> Function();

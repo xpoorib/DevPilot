@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:devpilot/app/providers.dart';
 import 'package:devpilot/core/models/activity_log.dart';
-import 'package:devpilot/core/models/installation.dart';
 import 'package:devpilot/core/models/tool_manifest.dart';
 import 'package:devpilot/core/services/installation_coordinator.dart';
 import 'package:devpilot/shared/components/status_badge.dart';
@@ -377,9 +376,7 @@ class _InstallDialogState extends ConsumerState<InstallDialog> {
     // The listener detaches itself once the job reaches a terminal state; also
     // guard against the dialog being closed mid-install.
     _jobSubscription?.cancel();
-    _jobSubscription = _GuardedSubscription(subscription, () => _running, () {
-      if (mounted) setState(() {});
-    });
+    _jobSubscription = _GuardedSubscription(subscription, () => _running);
   }
 
   _GuardedSubscription? _jobSubscription;
@@ -393,11 +390,10 @@ class _InstallDialogState extends ConsumerState<InstallDialog> {
 
 /// Cancels an underlying subscription once the job is terminal.
 class _GuardedSubscription {
-  _GuardedSubscription(this._subscription, this._isRunning, this._onDetached);
+  _GuardedSubscription(this._subscription, this._isRunning);
 
   final StreamSubscription<List<DownloadJob>> _subscription;
   final bool Function() _isRunning;
-  final void Function() _onDetached;
 
   void cancelIfFinished() {
     if (!_isRunning()) {

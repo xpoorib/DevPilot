@@ -27,7 +27,6 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final theme = Theme.of(context);
     final jobs = ref.watch(downloadJobsProvider);
 

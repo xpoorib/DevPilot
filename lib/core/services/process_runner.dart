@@ -219,7 +219,6 @@ class ProcessRunner {
       onStderr?.call(line);
     });
 
-    var timedOut = false;
     final exitFuture = process.exitCode;
     try {
       final code = await exitFuture.timeout(spec.timeout);
@@ -243,7 +242,6 @@ class ProcessRunner {
         truncated: truncated,
       );
     } on TimeoutException {
-      timedOut = true;
       stopwatch.stop();
       await _killTree(process);
       await Future.wait<void>(<Future<void>>[

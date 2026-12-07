@@ -11,7 +11,6 @@ import 'dart:collection';
 import 'package:uuid/uuid.dart';
 
 import 'package:devpilot/core/database/settings_repository.dart';
-import 'package:devpilot/core/exceptions/devpilot_exception.dart';
 import 'package:devpilot/core/models/activity_log.dart';
 import 'package:devpilot/core/services/installation_coordinator.dart';
 

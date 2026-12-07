@@ -456,7 +456,10 @@ class PackageRecord {
 }
 
 /// Cooperative cancellation flag.
-class CancellationToken {
+///
+/// Implements [CancellationTokenLike] so adapter- and service-level code can
+/// accept either this concrete token or any other implementation.
+class CancellationToken implements CancellationTokenLike {
   bool _cancelled = false;
 
   bool get isCancelled => _cancelled;

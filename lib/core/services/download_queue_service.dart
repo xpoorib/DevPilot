@@ -261,22 +261,9 @@ class _RunningJob {
   final _JobCancellation cancellation;
 }
 
-class _JobCancellation extends CancellationToken {
-  bool _cancelled = false;
-
-  @override
-  bool get isCancelled => _cancelled;
-
-  @override
-  void cancel() => _cancelled = true;
-
-  @override
-  void reset() => _cancelled = false;
-
-  @override
-  void throwIfCancelled() {
-    if (_cancelled) {
-      throw const OperationCancelledException();
-    }
-  }
-}
+/// Queue-owned cancellation token.
+///
+/// `CancellationToken` already implements the flag; the `cancellation` argument
+/// on `InstallationCoordinator.install` is typed as `CancellationTokenLike`,
+/// so inheriting from the concrete token satisfies it.
+class _JobCancellation extends CancellationToken {}

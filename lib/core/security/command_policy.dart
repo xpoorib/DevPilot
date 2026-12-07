@@ -33,11 +33,11 @@ class CommandPolicy {
     'icacls', 'reg', 'chcp', 'whoami', 'hostname', 'systeminfo', 'ver',
     'chmod', 'ls', 'test', 'uname', 'sh', 'bash',
     // Additional manifest-declared probe binaries (detection only).
-    'adb', 'sdkmanager', 'deno', 'bun', 'gem', 'bundle', 'bundler', 'cabal',
+    'adb', 'sdkmanager', 'deno', 'bun', 'bundle', 'bundler',
     'stack', 'gofmt', 'ctest', 'mix', 'ng', 'nest', 'nvm', 'fvm', 'wt',
     'rails', 'scalac', 'kotlin', 'luajit', 'mingw32-make', 'gmake', 'csc',
     'cl', 'studio', 'studio64', 'idea', 'idea64', 'webstorm', 'webstorm64',
-    'phpstorm', 'phpstorm64', 'pycharm', 'pycharm64', 'r', 'Rscript',
+    'phpstorm', 'phpstorm64', 'pycharm', 'pycharm64', 'r',
     // Archive utilities used by the support-bundle export path.
     'zip', 'tar', 'unzip', 'gzip', 'explorer', 'xdg-open', 'open',
   };

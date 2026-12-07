@@ -228,7 +228,7 @@ class ProcessRunner {
         stdoutDone.asFuture<void>(),
         stderrDone.asFuture<void>(),
       ]);
-      await _closeQuietly(stdoutController, stderrController);
+      await _closeQuietly(<StreamController<dynamic>>[stdoutController, stderrController]);
       _logger?.call(
         'exec ${spec.executable} ${spec.arguments.join(' ')} -> $code '
         '(${stopwatch.elapsedMilliseconds} ms)',
@@ -250,7 +250,7 @@ class ProcessRunner {
         stdoutDone.cancel(),
         stderrDone.cancel(),
       ]);
-      await _closeQuietly(stdoutController, stderrController);
+      await _closeQuietly(<StreamController<dynamic>>[stdoutController, stderrController]);
       _logger?.call(
         'exec ${spec.executable} ${spec.arguments.join(' ')} TIMEOUT after '
         '${spec.timeout.inSeconds}s',
@@ -268,7 +268,7 @@ class ProcessRunner {
     }
   }
 
-  Future<void> _closeQuietly(StreamController<?>... controllers) async {
+  Future<void> _closeQuietly(List<StreamController<dynamic>> controllers) async {
     for (final controller in controllers) {
       if (!controller.isClosed) {
         await controller.close();

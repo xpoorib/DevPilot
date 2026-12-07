@@ -48,8 +48,10 @@ class LogService {
   );
 
   /// Removes `NAME=value` pairs that look like secrets.
-  static String redact(String message) =>
-      message.replaceAllMapped(_secretPattern, (match) => '${match.namedGroup('name')}=<redacted>');
+  static String redact(String message) => message.replaceAllMapped(
+        _secretPattern,
+        (match) => '${match.group(1)}=<redacted>',
+      );
 
   Future<void> init() async {
     final directory = Directory(logDirectory);

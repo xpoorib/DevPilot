@@ -20,7 +20,6 @@ import 'package:devpilot/core/database/profile_repository.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
 import 'package:devpilot/core/logging/log_service.dart';
 import 'package:devpilot/core/models/activity_log.dart';
-import 'package:devpilot/core/models/tool_category.dart';
 import 'package:devpilot/core/security/command_policy.dart';
 import 'package:devpilot/core/security/manifest_schema.dart';
 import 'package:devpilot/core/security/secret_vault.dart';

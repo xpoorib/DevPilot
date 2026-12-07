@@ -67,7 +67,7 @@ jobs:
             grep -o 'error • .*' analyze.log 2>/dev/null | head -12 | while IFS= read -r line; do
               echo "::error title=analyze::${line}"
             done
-            grep -o 'warning • .*' analyze.log 2>/dev/null | head -14 | while IFS= read -r line; do
+            grep -o 'warning • .*' analyze.log 2>/dev/null | head -25 | while IFS= read -r line; do
               echo "::error title=warning::${line}"
             done
             errors=$(grep -c 'error •' analyze.log 2>/dev/null || echo 0)

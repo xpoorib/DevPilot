@@ -104,7 +104,7 @@ class DevPilotDatabase {
       final result = body();
       _database.execute('COMMIT');
       return result;
-    } on Object catch (error) {
+    } on Object {
       try {
         _database.execute('ROLLBACK');
       } on SqliteException catch (rollbackError) {

@@ -6,10 +6,8 @@
 /// mutate a developer's project without their explicit command.
 library;
 
-import 'dart:io';
 
 import 'package:devpilot/core/services/console_log.dart';
-import 'package:devpilot/core/services/process_runner.dart';
 
 import 'package:devpilot/adapters/package_managers/package_manager_adapter.dart';
 
@@ -23,7 +21,7 @@ abstract class EcoPackageManagerAdapter extends PackageManagerAdapter {
   @override
   bool get typicallyRequiresElevation => false;
 
-  @override
+  /// Argument vector that lists installed packages for this manager.
   List<String> get listArguments;
 
   @override

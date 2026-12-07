@@ -13,7 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:devpilot/app/dependency_container.dart';
 import 'package:devpilot/app/navigation.dart';
-import 'package:devpilot/core/database/history_repository.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
 import 'package:devpilot/core/models/activity_log.dart';
 import 'package:devpilot/core/models/diagnostics.dart';

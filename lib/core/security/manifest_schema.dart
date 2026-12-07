@@ -87,9 +87,6 @@ class ManifestSchema {
     if (manifest.name.trim().isEmpty) {
       errors.add('The name must not be empty.');
     }
-    if (manifest.category == null) {
-      errors.add('The category is required.');
-    }
     if (!_isHttpsUrl(manifest.website) && manifest.website.isNotEmpty) {
       errors.add('The website must be an absolute https:// URL.');
     }

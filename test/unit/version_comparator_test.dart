@@ -124,8 +124,19 @@ void main() {
 
     test('sortVersions tolerates unparseable entries', () {
       final sorted = sortVersions(<String>['nightly', '1.2.0', 'unknown', '1.0.0']);
-      expect(sorted.sublist(2), <String>['1.0.0', '1.2.0']);
-      expect(sorted.length, 4);
+      // Unparseable values form a group that sorts first, alphabetically;
+      // parseable values follow in semantic order.
+      expect(sorted, <String>['nightly', 'unknown', '1.0.0', '1.2.0']);
+    });
+
+    test('comparisons form a total order including unparseable values', () {
+      // Antisymmetry and transitivity are what make sort() deterministic.
+      expect(compareVersionStrings('nightly', '1.0.0'), isNegative);
+      expect(compareVersionStrings('1.0.0', 'nightly'), isPositive);
+      expect(compareVersionStrings('nightly', 'nightly'), 0);
+      expect(compareVersionStrings('alpha', 'beta'), isNegative);
+      expect(compareVersionStrings('beta', 'alpha'), isPositive);
+      expect(compareVersionStrings('unknown', 'alpha'), isPositive);
     });
 
     test('latestVersion returns null for an empty or unparseable set', () {

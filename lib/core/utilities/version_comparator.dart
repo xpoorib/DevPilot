@@ -198,15 +198,22 @@ class Version implements Comparable<Version> {
 /// Unparseable strings sort before parseable ones, in lexicographic order, so
 /// sorting a list never throws.
 int compareVersionStrings(String a, String b) {
+  final left = _tryParse(a);
+  final right = _tryParse(b);
+  if (left != null && right != null) return left.compareTo(right);
+  // Unparseable values sort before parseable ones. When both are unparseable
+  // they are ordered by their lowercased text, which keeps the comparator
+  // antisymmetric and transitive (Dart's sort requires a total order).
+  if (left == null && right != null) return -1;
+  if (left != null && right == null) return 1;
+  return a.toLowerCase().compareTo(b.toLowerCase());
+}
+
+Version? _tryParse(String input) {
   try {
-    return Version.parse(a).compareTo(Version.parse(b));
+    return Version.parse(input);
   } on ValidationException {
-    try {
-      Version.parse(b);
-      return -1;
-    } on ValidationException {
-      return a.toLowerCase().compareTo(b.toLowerCase());
-    }
+    return null;
   }
 }
 

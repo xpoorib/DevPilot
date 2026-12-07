@@ -188,13 +188,11 @@ void main() {
             brightness: brightness,
           ),
         );
-        expect(resolved.brand, isNotNull);
-        expect(
-          resolved.background,
-          brightness == Brightness.dark
-              ? AppColors.dark.background
-              : AppColors.light.background,
-        );
+        final expected =
+            brightness == Brightness.dark ? AppColors.dark : AppColors.light;
+        expect(resolved.background, expected.background);
+        expect(resolved.brand, expected.brand);
+        expect(resolved.textPrimary, expected.textPrimary);
       }
     });
 

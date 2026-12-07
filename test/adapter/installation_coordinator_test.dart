@@ -22,6 +22,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+/// Resolves the package root by walking up until `pubspec.yaml` is found.
+String _packageRoot() {
+  var directory = Directory.current.absolute;
+  for (var depth = 0; depth < 6; depth++) {
+    if (File(p.join(directory.path, 'pubspec.yaml')).existsSync()) {
+      return directory.path;
+    }
+    final parent = directory.parent;
+    if (parent.path == directory.path) break;
+    directory = parent;
+  }
+  return Directory.current.path;
+}
+
 /// Serves the real bundled manifests from the repository working tree so tests
 /// validate exactly the catalogue that ships with the app.
 class _DiskBundle extends CachingAssetBundle {
@@ -119,7 +133,7 @@ void main() {
     history = HistoryRepository(database);
     environment = _FakeEnvironment();
 
-    final bundle = _DiskBundle(Directory.current.path);
+    final bundle = _DiskBundle(_packageRoot());
     final loader = ManifestLoader(bundle: bundle);
     final detection = DetectionEngine(
       processRunner: ProcessRunner(),

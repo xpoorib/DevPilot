@@ -7,10 +7,26 @@ import 'package:devpilot/core/security/manifest_schema.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+/// Package root, resolved by walking up from the current directory until the
+/// pubspec is found. `flutter test` normally runs from the package root, but
+/// this keeps the test correct under any runner that does not.
+final String _packageRoot = () {
+  var directory = Directory.current.absolute;
+  for (var depth = 0; depth < 6; depth++) {
+    if (File(p.join(directory.path, 'pubspec.yaml')).existsSync()) {
+      return directory.path;
+    }
+    final parent = directory.parent;
+    if (parent.path == directory.path) break;
+    directory = parent;
+  }
+  return Directory.current.path;
+}();
+
 /// Reads a manifest document straight from the repository working tree so the
 /// test does not need a Flutter asset bundle.
 Map<String, dynamic> _read(String relative) {
-  final file = File(p.join(Directory.current.path, relative));
+  final file = File(p.join(_packageRoot, relative));
   expect(file.existsSync(), isTrue, reason: 'missing ${file.path}');
   final decoded = jsonDecode(file.readAsStringSync());
   expect(decoded, isA<Map<String, dynamic>>());
@@ -18,7 +34,7 @@ Map<String, dynamic> _read(String relative) {
 }
 
 List<Map<String, dynamic>> _readList(String relative) {
-  final file = File(p.join(Directory.current.path, relative));
+  final file = File(p.join(_packageRoot, relative));
   expect(file.existsSync(), isTrue, reason: 'missing ${file.path}');
   final decoded = jsonDecode(file.readAsStringSync());
   expect(decoded, isA<List<dynamic>>());
@@ -26,6 +42,7 @@ List<Map<String, dynamic>> _readList(String relative) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final schema = ManifestSchema();
   const toolFiles = <String>[
     'assets/manifests/tools/languages.json',
@@ -216,12 +233,16 @@ void main() {
       expect(result.errors.join(), contains('apt'));
     });
 
-    test('rejects detection rules that need a shell', () {
+    test('rejects a detection executable outside the allowlist', () {
       final json = _readList(toolFiles.first).first;
       final injected = <String, dynamic>{
         ...json,
         'detection': <Map<String, dynamic>>[
-          <String, dynamic>{'kind': 'probe', 'executable': 'bash', 'arguments': <String>['-c', 'rm -rf /']},
+          <String, dynamic>{
+            'kind': 'probe',
+            'executable': 'evil-payload',
+            'arguments': <String>['--install'],
+          },
         ],
       };
       final result = schema.validateMap(injected);
@@ -230,6 +251,22 @@ void main() {
         isTrue,
         reason: result.errors.join('; '),
       );
+    });
+
+    test('rejects an argument that could chain commands', () {
+      final json = _readList(toolFiles.first).first;
+      final injected = <String, dynamic>{
+        ...json,
+        'detection': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'kind': 'probe',
+            'executable': 'node',
+            'arguments': <String>['-e', 'process.exit(); rm -rf /'],
+          },
+        ],
+      };
+      final result = schema.validateMap(injected);
+      expect(result.isValid, isFalse, reason: result.errors.join('; '));
     });
 
     test('flags a malformed version pattern', () {

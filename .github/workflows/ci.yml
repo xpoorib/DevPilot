@@ -68,7 +68,7 @@ jobs:
             grep -o 'warning • .*' analyze.log | head -14 | while IFS= read -r line; do
               echo "::error title=warning::${line}"
             done
-            echo "::error title=analyze summary::$(grep -c 'error •' analyze.log) errors, $(grep -c 'warning •' analyze.log) warnings, $(grep -c 'info •' analyze.log) infos"
+            echo "::error title=analyze summary::status=$status; $(grep -c 'error •' analyze.log) errors, $(grep -c 'warning •' analyze.log) warnings, $(grep -c 'info •' analyze.log) infos; tail: $(tail -c 400 analyze.log | tr '\n' ' ')"
             exit 1
           fi
           echo "::notice title=analyze::no errors or warnings"

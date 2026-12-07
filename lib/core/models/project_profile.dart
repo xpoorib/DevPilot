@@ -205,7 +205,7 @@ class ProfileTemplate {
       description: 'Flutter + Dart SDK, Android SDK, Java JDK 17 and platform tools.',
       icon: 'flutter',
       tools: <ProfileToolPin>[
-        ProfileToolPin(toolId: 'flutter'),
+        ProfileToolPin(toolId: 'flutter_sdk'),
         ProfileToolPin(toolId: 'dart'),
         ProfileToolPin(toolId: 'android_sdk'),
         ProfileToolPin(toolId: 'java', version: '17'),

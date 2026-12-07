@@ -38,6 +38,8 @@ class CommandPolicy {
     'rails', 'scalac', 'kotlin', 'luajit', 'mingw32-make', 'gmake', 'csc',
     'cl', 'studio', 'studio64', 'idea', 'idea64', 'webstorm', 'webstorm64',
     'phpstorm', 'phpstorm64', 'pycharm', 'pycharm64', 'r', 'Rscript',
+    // Archive utilities used by the support-bundle export path.
+    'zip', 'tar', 'unzip', 'gzip', 'explorer', 'xdg-open', 'open',
   };
 
   /// Package-manager executables that may perform install/uninstall operations.

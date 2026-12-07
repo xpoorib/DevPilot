@@ -97,6 +97,14 @@ class PathValidator {
     }
   }
 
+  /// Returns `true` when [value] is a safe release version string
+  /// (starts with a digit, contains no path separators or traversal).
+  static bool looksLikeVersion(String value) {
+    if (!RegExp(r'^[0-9]').hasMatch(value)) return false;
+    if (value.contains('/') || value.contains(r'\') || value.contains('..')) return false;
+    return RegExp(r'^[0-9][0-9A-Za-z.+_-]{0,31}$').hasMatch(value);
+  }
+
   /// Returns `true` when [value] looks like a plausible executable path.
   static bool looksLikeExecutable(String value) {
     final extension = p.extension(value).toLowerCase();

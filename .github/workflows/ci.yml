@@ -103,9 +103,14 @@ jobs:
             grep -E '\[E\]$' tests.log | sed -E 's#^\([0-9:]+\) \+[0-9]+ -[0-9]+: ##' | head -25 | while IFS= read -r line; do
               echo "::error title=failing test::${line}"
             done
-            while IFS= read -r msg; do
+            # Details of each failure: lines that begin with two spaces are the
+            # matcher's explanation in the expanded reporter.
+            grep -E '^ {2}[A-Z]' tests.log | head -40 | while IFS= read -r msg; do
               echo "::error title=assertion::${msg}"
-            done < <(grep -E '^  (Expected|Actual|Which|Bad state|.*Throws|.*was not)' tests.log | head -25)
+            done
+            grep -E 'Missing|No such file|FileSystemException|does not exist' tests.log | head -10 | while IFS= read -r msg; do
+              echo "::error title=io::${msg}"
+            done
             echo "::error title=test summary::$(grep -c '\[E\]' tests.log) failing; $(tail -3 tests.log | tr '\n' ' ')"
             exit 1
           fi

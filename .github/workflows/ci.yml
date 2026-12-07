@@ -39,10 +39,8 @@ jobs:
       - name: Install dependencies
         shell: bash
         run: |
-          set -o pipefail
-          if ! flutter pub get 2>&1 | tee pub-get.log; then
-            # Surface the failure as an annotation: workflow logs are not always
-            # reachable from every environment, but annotations are.
+          if ! flutter pub get > pub-get.log 2>&1; then
+            cat pub-get.log
             echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
             exit 1
           fi
@@ -59,9 +57,11 @@ jobs:
       - name: Static analysis
         shell: bash
         run: |
-          set -o pipefail
-          if ! flutter analyze --no-fatal-infos --fatal-warnings 2>&1 | tee analyze.log; then
-            # One annotation per error so nothing is truncated by length.
+          flutter analyze --no-fatal-infos --fatal-warnings > analyze.log 2>&1 || status=$?
+          cat analyze.log
+          if [ "${status:-0}" != "0" ]; then
+            # One annotation per problem: workflow logs are not reachable from
+            # every environment, annotations are, and they are not truncated.
             grep -o 'error • .*' analyze.log | head -12 | while IFS= read -r line; do
               echo "::error title=analyze::${line}"
             done
@@ -71,6 +71,7 @@ jobs:
             echo "::error title=analyze summary::$(grep -c 'error •' analyze.log) errors, $(grep -c 'warning •' analyze.log) warnings, $(grep -c 'info •' analyze.log) infos"
             exit 1
           fi
+          echo "::notice title=analyze::no errors or warnings"
 
       - name: Report lint infos (advisory)
         if: always()
@@ -123,10 +124,8 @@ jobs:
       - name: Install dependencies
         shell: bash
         run: |
-          set -o pipefail
-          if ! flutter pub get 2>&1 | tee pub-get.log; then
-            # Surface the failure as an annotation: workflow logs are not always
-            # reachable from every environment, but annotations are.
+          if ! flutter pub get > pub-get.log 2>&1; then
+            cat pub-get.log
             echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
             exit 1
           fi

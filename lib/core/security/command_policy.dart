@@ -22,7 +22,7 @@ class CommandPolicy {
     'python', 'python3', 'py', 'java', 'javac', 'node', 'npm', 'npx', 'pnpm',
     'yarn', 'dart', 'flutter', 'php', 'composer', 'dotnet', 'nuget', 'mvn',
     'gradle', 'gradlew', 'go', 'cargo', 'rustc', 'rustup', 'ruby', 'gem',
-    'kotlinc', 'swift', 'Rscript', 'perl', 'lua', 'elixir', 'erl', 'scala',
+    'kotlinc', 'swift', 'rscript', 'perl', 'lua', 'elixir', 'erl', 'scala',
     'ghc', 'cabal', 'zig', 'julia', 'gcc', 'g++', 'gdb', 'clang', 'clang++',
     'cc', 'make', 'cmake', 'ninja', 'msbuild', 'git', 'gh', 'code', 'code-insiders',
     'devenv', 'postman', 'docker', 'winget', 'choco', 'scoop', 'pip', 'pip3',
@@ -49,6 +49,11 @@ class CommandPolicy {
     'flutter', 'dart', 'gh', 'git', 'pwsh', 'powershell', 'sdkmanager',
   };
 
+  /// Allowlisted executables.
+  ///
+  /// Every entry must be lowercase: lookups lowercase the candidate's base name
+  /// because Windows is case-insensitive, so `Rscript` could never match
+  /// `rscript` and the manifest using it would be rejected.
   final Set<String> allowedExecutables;
   final int maxArguments;
   final int maxArgumentLength;

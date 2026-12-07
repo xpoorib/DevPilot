@@ -176,18 +176,22 @@ void main() {
   group('theme tokens', () {
     testWidgets('dark and light themes both expose AppColors through context', (tester) async {
       for (final brightness in Brightness.values) {
-        late AppColors resolved;
+        // Start from a known theme, then switch to the one under test and let
+        // MaterialApp finish its transition before reading the tokens.
         await tester.pumpWidget(
-          _host(
-            Builder(
-              builder: (context) {
-                resolved = context.colors;
-                return const SizedBox.shrink();
-              },
-            ),
-            brightness: brightness,
+          _host(const SizedBox.shrink(), brightness: Brightness.dark),
+        );
+        final probe = Builder(
+          builder: (context) => Text(
+            'probe',
+            style: TextStyle(color: context.colors.background),
           ),
         );
+        await tester.pumpWidget(_host(probe, brightness: brightness));
+        await tester.pumpAndSettle();
+        final resolved = Theme.of(
+          tester.element(find.text('probe')),
+        ).extension<AppColors>()!;
         final expected =
             brightness == Brightness.dark ? AppColors.dark : AppColors.light;
         expect(resolved.background, expected.background);

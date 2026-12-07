@@ -1,12 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:path/path.dart' as p;
-
 import 'package:devpilot/core/models/tool_category.dart';
 import 'package:devpilot/core/models/tool_manifest.dart';
 import 'package:devpilot/core/security/manifest_schema.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 /// Reads a manifest document straight from the repository working tree so the
 /// test does not need a Flutter asset bundle.

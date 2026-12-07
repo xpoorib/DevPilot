@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:devpilot/shared/components/stat_tile.dart';
 import 'package:devpilot/shared/components/status_badge.dart';
 import 'package:devpilot/shared/components/surface_card.dart';
 import 'package:devpilot/shared/themes/app_colors.dart';
 import 'package:devpilot/shared/themes/app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 /// Wraps [child] in the real application theme so the components are exercised
 /// with the exact tokens production uses.

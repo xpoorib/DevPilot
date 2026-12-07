@@ -1,8 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:path/path.dart' as p;
-
 import 'package:devpilot/core/database/database_connection.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
 import 'package:devpilot/core/exceptions/devpilot_exception.dart';
@@ -10,6 +7,8 @@ import 'package:devpilot/core/models/environment_backup.dart';
 import 'package:devpilot/core/security/secret_vault.dart';
 import 'package:devpilot/core/services/path_manager.dart';
 import 'package:devpilot/core/services/system_environment_service.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 /// An in-memory environment backend that behaves like the Windows registry:
 /// writes are only applied after a backup has been persisted by PathManager.
@@ -69,6 +68,10 @@ class _FakeEnvironment implements SystemEnvironmentService {
 
   @override
   Future<bool> isElevated() async => false;
+
+  @override
+  List<String> processPathEntries() =>
+      (_values['PATH'] ?? '').split(Platform.isWindows ? ';' : ':');
 }
 
 void main() {

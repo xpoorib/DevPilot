@@ -1,11 +1,10 @@
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:devpilot/adapters/package_managers/winget_adapter.dart';
 import 'package:devpilot/core/security/command_policy.dart';
 import 'package:devpilot/core/services/console_log.dart';
 import 'package:devpilot/core/services/process_runner.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late Directory logDirectory;

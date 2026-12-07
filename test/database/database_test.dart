@@ -1,13 +1,12 @@
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:path/path.dart' as p;
-
 import 'package:devpilot/core/database/database_connection.dart';
 import 'package:devpilot/core/database/history_repository.dart';
 import 'package:devpilot/core/database/installation_repository.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
 import 'package:devpilot/core/models/installation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 ToolInstallation _installation({
   String toolId = 'nodejs',

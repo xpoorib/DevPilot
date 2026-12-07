@@ -1,5 +1,3 @@
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:devpilot/adapters/tools/archive_install_provider.dart';
 import 'package:devpilot/core/database/database_connection.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
@@ -8,6 +6,7 @@ import 'package:devpilot/core/models/installation.dart';
 import 'package:devpilot/core/models/tool_manifest.dart';
 import 'package:devpilot/core/services/download_queue_service.dart';
 import 'package:devpilot/core/services/installation_coordinator.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 /// A coordinator double that scripts outcomes and progress callbacks without
 /// touching the filesystem, network or any real package manager.

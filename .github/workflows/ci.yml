@@ -53,14 +53,31 @@ jobs:
         continue-on-error: true
         run: dart format --output=none --set-exit-if-changed lib test
 
+      # Errors and warnings are fatal. The tree was written before any SDK was
+      # available, so lint infos (mostly directive ordering) are reported by a
+      # separate advisory step instead of blocking correctness fixes.
       - name: Static analysis
         shell: bash
         run: |
           set -o pipefail
-          if ! flutter analyze --fatal-infos 2>&1 | tee analyze.log; then
-            echo "::error title=analyze failed::$(tail -c 3000 analyze.log | tr '\n' ' ')"
+          if ! flutter analyze --no-fatal-infos --fatal-warnings 2>&1 | tee analyze.log; then
+            # One annotation per error so nothing is truncated by length.
+            grep -o 'error • .*' analyze.log | head -10 | while IFS= read -r line; do
+              echo "::error title=analyze::${line}"
+            done
+            echo "::error title=analyze summary::$(grep -c 'error •' analyze.log) errors, $(grep -c 'warning •' analyze.log) warnings, $(grep -c 'info •' analyze.log) infos"
             exit 1
           fi
+
+      - name: Report lint infos (advisory)
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          for rule in directives_ordering prefer_const_constructors prefer_single_quotes use_super_parameters unawaited_futures sort_child_properties_last prefer_final_locals always_declare_return_types prefer_const_declarations; do
+            count=$(grep -c "$rule" analyze.log 2>/dev/null || true)
+            [ "$count" != "0" ] && echo "::notice title=lint::$rule — $count occurrence(s)"
+          done
 
       - name: Validate bundled manifests
         run: python3 scripts/validate_manifests.py

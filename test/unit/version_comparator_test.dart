@@ -1,7 +1,6 @@
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:devpilot/core/exceptions/devpilot_exception.dart';
 import 'package:devpilot/core/utilities/version_comparator.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Version.parse', () {

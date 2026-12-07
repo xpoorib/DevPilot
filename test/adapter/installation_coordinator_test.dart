@@ -1,10 +1,4 @@
-
-import 'dart:convert';
 import 'dart:io';
-
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:path/path.dart' as p;
 
 import 'package:devpilot/adapters/package_managers/package_manager_registry.dart';
 import 'package:devpilot/adapters/tools/archive_install_provider.dart';
@@ -24,6 +18,9 @@ import 'package:devpilot/core/services/process_runner.dart';
 import 'package:devpilot/core/services/registry_probe.dart';
 import 'package:devpilot/core/services/system_environment_service.dart';
 import 'package:devpilot/core/services/tool_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 
 /// Serves the real bundled manifests from the repository working tree so tests
 /// validate exactly the catalogue that ships with the app.
@@ -99,6 +96,10 @@ class _FakeEnvironment implements SystemEnvironmentService {
 
   @override
   Future<bool> isElevated() async => false;
+
+  @override
+  List<String> processPathEntries() =>
+      (values['PATH'] ?? '').split(Platform.isWindows ? ';' : ':');
 }
 
 void main() {

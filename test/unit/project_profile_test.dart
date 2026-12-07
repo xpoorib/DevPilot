@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:devpilot/core/models/project_profile.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final created = DateTime.utc(2026, 2, 1, 9, 30);

@@ -1,0 +1,311 @@
+[
+  {
+    "manifestVersion": 1,
+    "id": "nodejs",
+    "name": "Node.js",
+    "category": "runtime",
+    "description": "JavaScript runtime built on V8. LTS and Current release lines are managed as separate versions.",
+    "website": "https://nodejs.org",
+    "documentation": "https://nodejs.org/docs/latest/api/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["node"],
+    "versionCommand": ["--version"],
+    "versionPattern": "^v?(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "node", "arguments": ["--version"], "versionPattern": "^v?(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "path_lookup", "executable": "node", "pathCandidates": ["{LOCALAPPDATA}\\nvm", "{ProgramFiles}\\nodejs", "{APPDATA}\\nvm"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-node-lts", "label": "winget · Node.js LTS", "packageManager": "winget", "packageId": "OpenJS.NodeJS.LTS", "requiresElevation": true, "verificationExecutable": "node", "verificationArguments": ["--version"], "verificationVersionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "winget", "id": "winget-node-current", "label": "winget · Node.js Current", "packageManager": "winget", "packageId": "OpenJS.NodeJS", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-nodejs-lts", "label": "Chocolatey · nodejs-lts", "packageManager": "choco", "packageId": "nodejs-lts", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-nodejs-lts", "label": "Scoop · nodejs-lts", "packageManager": "scoop", "packageId": "nodejs-lts" },
+      { "kind": "http_archive", "id": "nodejs-nvm-windows", "label": "DevPilot managed · Node.js {version}", "archiveKind": "zip", "extractSubdirectory": "node-v{version}-win-x64", "downloadUrlTemplate": "https://nodejs.org/dist/v{version}/node-v{version}-win-x64.zip", "checksumUrlTemplate": "https://nodejs.org/dist/v{version}/SHASUMS256.txt", "verificationExecutable": "node.exe", "verificationArguments": ["--version"], "verificationVersionPattern": "^v?(\\d+\\.\\d+\\.\\d+)", "managesDirectoryLayout": true }
+    ],
+    "capabilities": ["detect", "version_list", "install", "uninstall", "update", "switch_version", "verify"],
+    "resources": [
+      { "label": "Node.js releases", "url": "https://nodejs.org/en/about/previous-releases" },
+      { "label": "nvm-windows", "url": "https://github.com/coreybutler/nvm-windows" }
+    ],
+    "notes": "DevPilot-managed installs extract official Node.js zip archives into isolated versioned folders and switch the user PATH entry; existing system installs are never overwritten.",
+    "tags": ["node", "runtime", "javascript"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "dotnet_sdk",
+    "name": ".NET SDK",
+    "category": "sdk",
+    "description": "Microsoft .NET SDK for building ASP.NET Core, console and Windows desktop applications.",
+    "website": "https://dotnet.microsoft.com",
+    "documentation": "https://learn.microsoft.com/dotnet/core/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["dotnet"],
+    "versionCommand": ["--list-sdks"],
+    "versionPattern": "^(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "dotnet", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "dotnet", "arguments": ["--list-sdks"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-dotnet8", "label": "winget · .NET SDK 8 (LTS)", "packageManager": "winget", "packageId": "Microsoft.DotNet.SDK.8", "requiresElevation": true, "verificationExecutable": "dotnet", "verificationArguments": ["--version"], "verificationVersionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "winget", "id": "winget-dotnet9", "label": "winget · .NET SDK 9", "packageManager": "winget", "packageId": "Microsoft.DotNet.SDK.9", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-dotnet-sdk", "label": "Chocolatey · dotnet-sdk", "packageManager": "choco", "packageId": "dotnet-sdk", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "version_list", "install", "uninstall", "update", "verify", "project_versions"],
+    "resources": [
+      { "label": ".NET SDK downloads", "url": "https://dotnet.microsoft.com/download" },
+      { "label": "global.json documentation", "url": "https://learn.microsoft.com/dotnet/core/tools/global-json" }
+    ],
+    "notes": "Multiple SDK versions coexist side by side by design. Project-specific selection is expressed with a global.json file, which DevPilot writes only after confirmation.",
+    "tags": ["dotnet", "sdk", "csharp"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "java_jdk",
+    "name": "Java JDK",
+    "category": "sdk",
+    "description": "Java Development Kit distributions (Temurin, Microsoft OpenJDK) with JAVA_HOME management.",
+    "website": "https://adoptium.net",
+    "documentation": "https://learn.microsoft.com/java/openjdk/",
+    "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["java", "javac"],
+    "versionCommand": ["-version"],
+    "versionPattern": "version\\s+\"?(\\d+(?:\\.\\d+)*)",
+    "detection": [
+      { "kind": "probe", "executable": "javac", "arguments": ["-version"], "versionPattern": "javac\\s+(\\d+(?:\\.\\d+)*)" },
+      { "kind": "path_lookup", "executable": "java", "pathCandidates": ["{ProgramFiles}\\Eclipse Adoptium", "{ProgramFiles}\\Microsoft", "{LOCALAPPDATA}\\Programs\\Eclipse Adoptium"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-temurin21-jdk", "label": "winget · Temurin 21 JDK", "packageManager": "winget", "packageId": "EclipseAdoptium.Temurin.21.JDK", "requiresElevation": true },
+      { "kind": "winget", "id": "winget-temurin17-jdk", "label": "winget · Temurin 17 JDK", "packageManager": "winget", "packageId": "EclipseAdoptium.Temurin.17.JDK", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-temurin-jdk", "label": "Chocolatey · temurin", "packageManager": "choco", "packageId": "temurin", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "version_list", "install", "uninstall", "update", "verify", "project_versions"],
+    "resources": [
+      { "label": "Adoptium releases", "url": "https://adoptium.net/temurin/releases/" }
+    ],
+    "notes": "JDKs are discovered from the vendor install folders. DevPilot never repoints JAVA_HOME without an explicit, backed-up user confirmation.",
+    "tags": ["java", "jdk", "android"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "android_sdk",
+    "name": "Android SDK",
+    "category": "sdk",
+    "description": "Android SDK command-line tools, platform-tools (adb) and build-tools used by Flutter and Android Studio.",
+    "website": "https://developer.android.com/studio",
+    "documentation": "https://developer.android.com/tools",
+    "license": "Android SDK Terms",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["adb", "sdkmanager"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "adb", "arguments": ["--version"], "versionPattern": "Android Debug Bridge version\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "path_lookup", "executable": "adb", "pathCandidates": ["{LOCALAPPDATA}\\Android\\Sdk\\platform-tools", "{ANDROID_HOME}\\platform-tools", "{ANDROID_SDK_ROOT}\\platform-tools"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-android-studio", "label": "winget · Android Studio (bundles SDK tools)", "packageManager": "winget", "packageId": "Google.AndroidStudio", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-androidsdk", "label": "Chocolatey · android-sdk", "packageManager": "choco", "packageId": "android-sdk", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Android command-line tools", "url": "https://developer.android.com/studio#command-line-tools-only" },
+      { "label": "sdkmanager guide", "url": "https://developer.android.com/tools/sdkmanager" }
+    ],
+    "notes": "Component-level SDK packages are installed with sdkmanager, which requires accepting Android licence terms interactively. DevPilot installs the tooling provider and shows the exact commands; it does not accept licences on the user's behalf.",
+    "tags": ["android", "sdk", "mobile"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "flutter_sdk",
+    "name": "Flutter SDK",
+    "category": "sdk",
+    "description": "Google's UI toolkit for building natively compiled applications from one Dart codebase.",
+    "website": "https://flutter.dev",
+    "documentation": "https://docs.flutter.dev",
+    "license": "BSD-3-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["flutter"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Flutter\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "flutter", "arguments": ["--version"], "versionPattern": "Flutter\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "path_lookup", "executable": "flutter", "pathCandidates": ["{USERPROFILE}\\flutter", "{LOCALAPPDATA}\\flutter", "{USERPROFILE}\\fvm\\versions"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-flutter", "label": "winget · Flutter SDK", "packageManager": "winget", "packageId": "Google.Flutter", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-flutter", "label": "Chocolatey · flutter", "packageManager": "choco", "packageId": "flutter", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "switch_version", "verify"],
+    "resources": [
+      { "label": "Flutter on Windows", "url": "https://docs.flutter.dev/get-started/install/windows" },
+      { "label": "Flutter version management (fvm)", "url": "https://fvm.app" }
+    ],
+    "notes": "Flutter upgrades are performed with the official `flutter upgrade`/channel tools. Multiple Flutter versions are best managed with FVM; DevPilot detects FVM installations as separate versions.",
+    "tags": ["flutter", "sdk", "mobile", "desktop"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "dart_sdk",
+    "name": "Dart SDK",
+    "category": "sdk",
+    "description": "Standalone Dart SDK (the Flutter SDK bundles its own copy).",
+    "website": "https://dart.dev",
+    "documentation": "https://dart.dev/tools/sdk",
+    "license": "BSD-3-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["dart"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "dart", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "path_lookup", "executable": "dart", "pathCandidates": ["{LOCALAPPDATA}\\Programs\\Dart SDK", "{ProgramFiles}\\Dart"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-dartsdk-sdk", "label": "winget · Dart SDK", "packageManager": "winget", "packageId": "Google.DartSDK", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-dartsdk-sdk", "label": "Chocolatey · dart-sdk", "packageManager": "choco", "packageId": "dart-sdk", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Dart SDK archive", "url": "https://dart.dev/get-dart/archive" }
+    ],
+    "tags": ["dart", "sdk"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "php_runtime",
+    "name": "PHP Runtime",
+    "category": "runtime",
+    "description": "PHP CLI runtime including the bundled extensions required by Composer and Laravel.",
+    "website": "https://windows.php.net",
+    "documentation": "https://www.php.net/manual/en/install.windows.php",
+    "license": "PHP-3.01",
+    "platforms": { "windows": true, "architectures": ["x64"] },
+    "executables": ["php"],
+    "versionCommand": ["-v"],
+    "versionPattern": "PHP\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "php", "arguments": ["-v"], "versionPattern": "PHP\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-php-runtime", "label": "winget · PHP 8.3", "packageManager": "winget", "packageId": "PHP.PHP.8.3", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-php-runtime", "label": "Scoop · php", "packageManager": "scoop", "packageId": "php" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "PHP for Windows downloads", "url": "https://windows.php.net/download/" }
+    ],
+    "notes": "Windows PHP packages require a matching php.ini. DevPilot detects an existing php.ini and never overwrites it.",
+    "tags": ["php", "runtime"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "python_runtime",
+    "name": "Python Runtime",
+    "category": "runtime",
+    "description": "CPython interpreter runtime with pip and venv.",
+    "website": "https://www.python.org",
+    "documentation": "https://docs.python.org/3/using/windows.html",
+    "license": "PSF-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["python", "py"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Python\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "python", "arguments": ["--version"], "versionPattern": "Python\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "py", "arguments": ["-0p"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-python-runtime", "label": "winget · Python 3.12", "packageManager": "winget", "packageId": "Python.Python.3.12", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-python-runtime", "label": "Chocolatey · python", "packageManager": "choco", "packageId": "python", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Python release notes", "url": "https://docs.python.org/3/whatsnew/" }
+    ],
+    "tags": ["python", "runtime"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "go_sdk",
+    "name": "Go SDK",
+    "category": "sdk",
+    "description": "Go toolchain (go build, go test, go mod) with GOPATH tooling.",
+    "website": "https://go.dev",
+    "documentation": "https://go.dev/doc/toolchain",
+    "license": "BSD-3-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["go", "gofmt"],
+    "versionCommand": ["version"],
+    "versionPattern": "go(\\d+\\.\\d+(?:\\.\\d+)?)",
+    "detection": [
+      { "kind": "probe", "executable": "go", "arguments": ["version"], "versionPattern": "go(\\d+\\.\\d+(?:\\.\\d+)?)" },
+      { "kind": "path_lookup", "executable": "go", "pathCandidates": ["{ProgramFiles}\\Go", "{LOCALAPPDATA}\\Programs\\Go"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-go-sdk", "label": "winget · Go", "packageManager": "winget", "packageId": "GoLang.Go", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-go-sdk", "label": "Scoop · go", "packageManager": "scoop", "packageId": "go" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify", "project_versions"],
+    "resources": [
+      { "label": "Go toolchains", "url": "https://go.dev/doc/toolchain" }
+    ],
+    "notes": "Project-specific Go versions use the go.mod toolchain directive, which Go itself honours. DevPilot can display and verify the active toolchain.",
+    "tags": ["go", "sdk"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "rust_toolchain",
+    "name": "Rust Toolchain",
+    "category": "sdk",
+    "description": "rustup-managed Rust toolchains: stable, beta, nightly and custom targets.",
+    "website": "https://rustup.rs",
+    "documentation": "https://doc.rust-lang.org/rustup/",
+    "license": "MIT OR Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["rustup", "rustc"],
+    "versionCommand": ["toolchain", "list"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "rustup", "arguments": ["show", "active-toolchain"], "versionPattern": "^(\\S+)" },
+      { "kind": "probe", "executable": "rustc", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-rustup-toolchain", "label": "winget · rustup", "packageManager": "winget", "packageId": "Rustlang.Rustup", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-rustup-toolchain", "label": "Chocolatey · rustup.install", "packageManager": "choco", "packageId": "rustup.install", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "version_list", "install", "update", "switch_version", "verify", "project_versions"],
+    "resources": [
+      { "label": "rustup documentation", "url": "https://rust-lang.github.io/rustup/" }
+    ],
+    "notes": "Toolchain switching is delegated to rustup (rustup default / rustup override), which is the vendor-supported mechanism. DevPilot runs those commands after confirmation.",
+    "tags": ["rust", "toolchain", "sdk"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "windows_sdk",
+    "name": "Windows SDK",
+    "category": "sdk",
+    "description": "Windows 10/11 SDK headers and tools required by MSVC, .NET desktop and Windows C++ builds (WebView2, Win32).",
+    "website": "https://developer.microsoft.com/windows/downloads/windows-sdk/",
+    "documentation": "https://learn.microsoft.com/windows/win32/",
+    "platforms": { "windows": true, "architectures": ["x64"] },
+    "executables": [],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["Windows Software Development Kit"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-windows-sdk", "label": "winget · Windows 11 SDK", "packageManager": "winget", "packageId": "Microsoft.WindowsSDK.10.0.22621", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "update"],
+    "resources": [
+      { "label": "Windows SDK downloads", "url": "https://developer.microsoft.com/windows/downloads/windows-sdk/" }
+    ],
+    "notes": "Detected through the uninstall registry entries. The SDK is not relocatable and is installed by the Microsoft installer.",
+    "tags": ["windows", "sdk", "native"]
+  }
+]

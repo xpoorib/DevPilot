@@ -1,0 +1,584 @@
+[
+  {
+    "manifestVersion": 1,
+    "id": "python",
+    "name": "Python",
+    "category": "language",
+    "description": "General-purpose language with the CPython interpreter, pip and a virtual-environment workflow.",
+    "website": "https://www.python.org",
+    "documentation": "https://docs.python.org/3/",
+    "license": "PSF-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["python", "python3"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Python\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "python", "arguments": ["--version"], "versionPattern": "Python\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "py", "arguments": ["--version"], "versionPattern": "Python\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "registry", "pathCandidates": ["Python 3"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-python312", "label": "winget · Python 3.12", "packageManager": "winget", "packageId": "Python.Python.3.12", "requiresElevation": false, "verificationExecutable": "python", "verificationArguments": ["--version"], "verificationVersionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "winget", "id": "winget-python313", "label": "winget · Python 3.13", "packageManager": "winget", "packageId": "Python.Python.3.13", "verificationExecutable": "python", "verificationArguments": ["--version"], "verificationVersionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "chocolatey", "id": "choco-python312", "label": "Chocolatey · python312", "packageManager": "choco", "packageId": "python312", "requiresElevation": true, "verificationExecutable": "python", "verificationArguments": ["--version"] },
+      { "kind": "scoop", "id": "scoop-python", "label": "Scoop · python", "packageManager": "scoop", "packageId": "python" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Python downloads", "url": "https://www.python.org/downloads/windows/" },
+      { "label": "venv documentation", "url": "https://docs.python.org/3/library/venv.html" }
+    ],
+    "tags": ["interpreter", "pip", "backend", "data"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "java",
+    "name": "Java",
+    "category": "language",
+    "description": "JVM language and JDK toolchain. DevPilot manages JDK distributions (Temurin, Microsoft OpenJDK).",
+    "website": "https://dev.java",
+    "documentation": "https://docs.oracle.com/en/java/javase/21/",
+    "license": "GPL-2.0-with-classpath-exception",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["java", "javac"],
+    "versionCommand": ["-version"],
+    "versionPattern": "version\\s+\"?(\\d+(?:\\.\\d+)*)",
+    "detection": [
+      { "kind": "probe", "executable": "java", "arguments": ["-version"], "versionPattern": "version\\s+\"?(\\d+(?:\\.\\d+)*)" },
+      { "kind": "registry", "pathCandidates": ["JDK"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-temurin21", "label": "winget · Temurin 21 (LTS)", "packageManager": "winget", "packageId": "EclipseAdoptium.Temurin.21.JDK", "requiresElevation": true, "verificationExecutable": "java", "verificationArguments": ["-version"], "verificationVersionPattern": "version\\s+\"?(\\d+)" },
+      { "kind": "winget", "id": "winget-temurin17", "label": "winget · Temurin 17 (LTS)", "packageManager": "winget", "packageId": "EclipseAdoptium.Temurin.17.JDK", "requiresElevation": true },
+      { "kind": "winget", "id": "winget-msopenjdk21", "label": "winget · Microsoft OpenJDK 21", "packageManager": "winget", "packageId": "Microsoft.OpenJDK.21", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-temurin21", "label": "Chocolatey · temurin21", "packageManager": "choco", "packageId": "temurin21", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-temurin21", "label": "Scoop · temurin21-jdk", "packageManager": "scoop", "packageId": "temurin21-jdk" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Eclipse Temurin builds", "url": "https://adoptium.net/temurin/releases/" },
+      { "label": "Java SE documentation", "url": "https://docs.oracle.com/en/java/javase/" }
+    ],
+    "tags": ["jvm", "jdk", "backend", "android"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "language",
+    "description": "ECMAScript runtime provided by Node.js, Deno or Bun. DevPilot detects Node.js as the primary JavaScript runtime.",
+    "website": "https://nodejs.org",
+    "documentation": "https://developer.mozilla.org/docs/Web/JavaScript",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["node"],
+    "versionCommand": ["--version"],
+    "versionPattern": "^v?(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "node", "arguments": ["--version"], "versionPattern": "^v?(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "deno", "arguments": ["--version"], "versionPattern": "deno\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "bun", "arguments": ["--version"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": "Node.js — install runtime here", "url": "https://nodejs.org/en/download" }
+    ],
+    "notes": "JavaScript itself has no installer: install a runtime. Use the Node.js runtime entry in SDKs & Runtimes to manage versions.",
+    "tags": ["javascript", "node", "frontend"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "language",
+    "description": "Typed superset of JavaScript compiled by tsc, installed through npm.",
+    "website": "https://www.typescriptlang.org",
+    "documentation": "https://www.typescriptlang.org/docs/handbook/intro.html",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["tsc"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "tsc", "arguments": ["--version"], "versionPattern": "Version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-typescript", "label": "npm · typescript (global)", "packageManager": "winget", "packageId": "OpenJS.NodeJS.LTS", "requiresElevation": false }
+    ],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": "TypeScript on npm", "url": "https://www.npmjs.com/package/typescript" }
+    ],
+    "notes": "TypeScript is installed with `npm install -g typescript`. DevPilot detects the global CLI and delegates installation guidance to the Node.js runtime entry.",
+    "tags": ["typescript", "compiler", "frontend"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "dart",
+    "name": "Dart",
+    "category": "language",
+    "description": "Client-optimised language and toolchain powering Flutter.",
+    "website": "https://dart.dev",
+    "documentation": "https://dart.dev/guides",
+    "license": "BSD-3-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["dart"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Dart SDK version:\\s*(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "dart", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-dartsdk", "label": "winget · Dart SDK", "packageManager": "winget", "packageId": "Google.DartSDK", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-dartsdk", "label": "Chocolatey · dart-sdk", "packageManager": "choco", "packageId": "dart-sdk", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-dart", "label": "Scoop · dart", "packageManager": "scoop", "packageId": "dart" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Dart SDK archive", "url": "https://dart.dev/get-dart/archive" }
+    ],
+    "tags": ["dart", "flutter", "cli"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "php",
+    "name": "PHP",
+    "category": "language",
+    "description": "Server-side scripting language used by Laravel, Symfony and WordPress.",
+    "website": "https://www.php.net",
+    "documentation": "https://www.php.net/manual/en/",
+    "license": "PHP-3.01",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["php"],
+    "versionCommand": ["-v"],
+    "versionPattern": "PHP\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "php", "arguments": ["-v"], "versionPattern": "PHP\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-php83", "label": "winget · PHP 8.3", "packageManager": "winget", "packageId": "PHP.PHP.8.3", "requiresElevation": true },
+      { "kind": "winget", "id": "winget-php82", "label": "winget · PHP 8.2", "packageManager": "winget", "packageId": "PHP.PHP.8.2", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-php", "label": "Chocolatey · php", "packageManager": "choco", "packageId": "php", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-php", "label": "Scoop · php", "packageManager": "scoop", "packageId": "php" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "PHP for Windows", "url": "https://windows.php.net/download/" }
+    ],
+    "tags": ["php", "web", "backend"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "c",
+    "name": "C",
+    "category": "language",
+    "description": "C compiler toolchain: MSVC via Visual Studio Build Tools or MinGW-w64 via package managers.",
+    "website": "https://en.cppreference.com/w/c",
+    "documentation": "https://learn.microsoft.com/cpp/c-language/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["gcc", "clang", "cl"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "gcc", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "clang", "arguments": ["--version"], "versionPattern": "clang version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-vsbuildtools", "label": "winget · Visual Studio 2022 Build Tools", "packageManager": "winget", "packageId": "Microsoft.VisualStudio.2022.BuildTools", "requiresElevation": true },
+      { "kind": "winget", "id": "winget-winlibs", "label": "winget · MinGW-w64 (WinLibs)", "packageManager": "winget", "packageId": "BrechtSanders.WinLibs.POSIX.UCRT", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-mingw", "label": "Chocolatey · mingw", "packageManager": "choco", "packageId": "mingw", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "notes": "MSVC ships with Visual Studio Build Tools and is not installed by DevPilot itself; the winget provider launches the Microsoft installer.",
+    "tags": ["native", "compiler", "systems"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "cpp",
+    "name": "C++",
+    "category": "language",
+    "description": "C++ compiler toolchain (g++, clang++ or MSVC cl.exe).",
+    "website": "https://isocpp.org",
+    "documentation": "https://en.cppreference.com/w/cpp",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["g++", "clang++", "cl"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "g++", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "clang++", "arguments": ["--version"], "versionPattern": "clang version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-winlibs-cpp", "label": "winget · MinGW-w64 (WinLibs)", "packageManager": "winget", "packageId": "BrechtSanders.WinLibs.POSIX.UCRT", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-mingw-cpp", "label": "Chocolatey · mingw", "packageManager": "choco", "packageId": "mingw", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "tags": ["native", "compiler", "systems"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "csharp",
+    "name": "C#",
+    "category": "language",
+    "description": "C# compiler shipped with the .NET SDK (Roslyn / csc).",
+    "website": "https://learn.microsoft.com/dotnet/csharp/",
+    "documentation": "https://learn.microsoft.com/dotnet/csharp/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["dotnet", "csc"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "dotnet", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": ".NET SDK downloads", "url": "https://dotnet.microsoft.com/download" }
+    ],
+    "notes": "C# tooling is delivered by the .NET SDK. Manage SDK versions in SDKs & Runtimes → .NET SDK.",
+    "tags": ["dotnet", "csharp", "backend"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "go",
+    "name": "Go",
+    "category": "language",
+    "description": "Statically typed, garbage-collected language with fast builds and the go toolchain.",
+    "website": "https://go.dev",
+    "documentation": "https://go.dev/doc/",
+    "license": "BSD-3-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["go"],
+    "versionCommand": ["version"],
+    "versionPattern": "go version go(\\d+\\.\\d+\\.?\\d*)",
+    "detection": [
+      { "kind": "probe", "executable": "go", "arguments": ["version"], "versionPattern": "go(\\d+\\.\\d+(?:\\.\\d+)?)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-go", "label": "winget · Go", "packageManager": "winget", "packageId": "GoLang.Go", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-golang", "label": "Chocolatey · golang", "packageManager": "choco", "packageId": "golang", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-go", "label": "Scoop · go", "packageManager": "scoop", "packageId": "go" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Go downloads", "url": "https://go.dev/dl/" }
+    ],
+    "tags": ["go", "backend", "cloud"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "rust",
+    "name": "Rust",
+    "category": "language",
+    "description": "Memory-safe systems language with rustc, Cargo and rustup toolchains.",
+    "website": "https://www.rust-lang.org",
+    "documentation": "https://doc.rust-lang.org/book/",
+    "license": "MIT OR Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["rustc", "cargo"],
+    "versionCommand": ["--version"],
+    "versionPattern": "rustc\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "rustc", "arguments": ["--version"], "versionPattern": "rustc\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "rustup", "arguments": ["--version"], "versionPattern": "rustup\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-rustup", "label": "winget · rustup", "packageManager": "winget", "packageId": "Rustlang.Rustup", "requiresElevation": false, "verificationExecutable": "rustc", "verificationArguments": ["--version"], "verificationVersionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "chocolatey", "id": "choco-rustup", "label": "Chocolatey · rustup.install", "packageManager": "choco", "packageId": "rustup.install", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "rustup installation", "url": "https://rustup.rs" }
+    ],
+    "tags": ["rust", "systems", "cargo"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "ruby",
+    "name": "Ruby",
+    "category": "language",
+    "description": "Dynamic language with RubyGems, used by Rails and scripting workflows. On Windows the MSYS2 DevKit is required for native gems.",
+    "website": "https://www.ruby-lang.org",
+    "documentation": "https://www.ruby-lang.org/en/documentation/",
+    "license": "Ruby",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["ruby", "gem"],
+    "versionCommand": ["--version"],
+    "versionPattern": "ruby\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "ruby", "arguments": ["--version"], "versionPattern": "ruby\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-ruby33", "label": "winget · Ruby 3.3 (RubyInstaller)", "packageManager": "winget", "packageId": "RubyInstallerTeam.Ruby.3.3", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-ruby", "label": "Chocolatey · ruby", "packageManager": "choco", "packageId": "ruby", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-ruby", "label": "Scoop · ruby", "packageManager": "scoop", "packageId": "ruby" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "RubyInstaller for Windows", "url": "https://rubyinstaller.org/downloads/" }
+    ],
+    "tags": ["ruby", "rails", "scripting"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "kotlin",
+    "name": "Kotlin",
+    "category": "language",
+    "description": "JVM-first language by JetBrains with a standalone compiler distribution.",
+    "website": "https://kotlinlang.org",
+    "documentation": "https://kotlinlang.org/docs/home.html",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["kotlinc", "kotlin"],
+    "versionCommand": ["-version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "kotlinc", "arguments": ["-version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-kotlin", "label": "winget · Kotlin", "packageManager": "winget", "packageId": "JetBrains.Kotlin", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-kotlin", "label": "Chocolatey · kotlin", "packageManager": "choco", "packageId": "kotlin", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-kotlin", "label": "Scoop · kotlin", "packageManager": "scoop", "packageId": "kotlin" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Kotlin releases", "url": "https://github.com/JetBrains/kotlin/releases" }
+    ],
+    "tags": ["kotlin", "jvm", "android"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "swift",
+    "name": "Swift",
+    "category": "language",
+    "description": "Apple's compiled language. The Windows toolchain is supported for server-side development.",
+    "website": "https://www.swift.org",
+    "documentation": "https://www.swift.org/documentation/",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["swift"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Swift version\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
+    "detection": [
+      { "kind": "probe", "executable": "swift", "arguments": ["--version"], "versionPattern": "Swift version\\s+(\\d+\\.\\d+(?:\\.\\d+)?)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-swift", "label": "winget · Swift Toolchain", "packageManager": "winget", "packageId": "Swift.Toolchain", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Swift on Windows", "url": "https://www.swift.org/install/windows/" }
+    ],
+    "tags": ["swift", "apple", "server"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "r_language",
+    "name": "R",
+    "category": "language",
+    "description": "Statistical computing language and Rscript interpreter.",
+    "website": "https://www.r-project.org",
+    "documentation": "https://cran.r-project.org/manuals.html",
+    "license": "GPL-2.0-or-later",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["Rscript", "R"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "Rscript", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-r", "label": "winget · R", "packageManager": "winget", "packageId": "RProject.R", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-r", "label": "Chocolatey · r.project", "packageManager": "choco", "packageId": "r.project", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "CRAN downloads", "url": "https://cran.r-project.org/bin/windows/base/" }
+    ],
+    "tags": ["r", "statistics", "data"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "perl",
+    "name": "Perl",
+    "category": "language",
+    "description": "Perl 5 interpreter, usually Strawberry Perl on Windows.",
+    "website": "https://www.perl.org",
+    "documentation": "https://perldoc.perl.org",
+    "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["perl"],
+    "versionCommand": ["-v"],
+    "versionPattern": "v(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "perl", "arguments": ["-v"], "versionPattern": "v(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-strawberryperl", "label": "winget · Strawberry Perl", "packageManager": "winget", "packageId": "StrawberryPerl.StrawberryPerl", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-strawberryperl", "label": "Chocolatey · strawberryperl", "packageManager": "choco", "packageId": "strawberryperl", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Strawberry Perl", "url": "https://strawberryperl.com" }
+    ],
+    "tags": ["perl", "scripting"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "lua",
+    "name": "Lua",
+    "category": "language",
+    "description": "Lightweight embeddable scripting language (Lua 5.4).",
+    "website": "https://www.lua.org",
+    "documentation": "https://www.lua.org/manual/5.4/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["lua", "luajit"],
+    "versionCommand": ["-v"],
+    "versionPattern": "Lua\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "lua", "arguments": ["-v"], "versionPattern": "Lua\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-lua", "label": "winget · Lua", "packageManager": "winget", "packageId": "DEVCOM.Lua", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-lua", "label": "Chocolatey · lua", "packageManager": "choco", "packageId": "lua", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Lua downloads", "url": "https://www.lua.org/download.html" }
+    ],
+    "tags": ["lua", "scripting", "embedded"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "elixir",
+    "name": "Elixir",
+    "category": "language",
+    "description": "Functional language on the Erlang VM, used by Phoenix.",
+    "website": "https://elixir-lang.org",
+    "documentation": "https://hexdocs.pm/elixir/",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["elixir", "mix"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Elixir\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "elixir", "arguments": ["--version"], "versionPattern": "Elixir\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-elixir", "label": "winget · Elixir", "packageManager": "winget", "packageId": "Elixir.Elixir", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-elixir", "label": "Chocolatey · elixir", "packageManager": "choco", "packageId": "elixir", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Elixir install", "url": "https://elixir-lang.org/install.html" }
+    ],
+    "notes": "Elixir requires Erlang/OTP. Install OTP first (or use the Elixir installer that bundles it).",
+    "tags": ["elixir", "erlang", "functional"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "scala",
+    "name": "Scala",
+    "category": "language",
+    "description": "JVM language combining object-oriented and functional programming.",
+    "website": "https://www.scala-lang.org",
+    "documentation": "https://docs.scala-lang.org",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["scala", "scalac"],
+    "versionCommand": ["-version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "scala", "arguments": ["-version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-scala", "label": "winget · Scala", "packageManager": "winget", "packageId": "Scala.Scala", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-scala", "label": "Chocolatey · scala", "packageManager": "choco", "packageId": "scala", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Scala downloads", "url": "https://www.scala-lang.org/download/" }
+    ],
+    "tags": ["scala", "jvm", "functional"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "haskell",
+    "name": "Haskell",
+    "category": "language",
+    "description": "Purely functional language with the Glasgow Haskell Compiler (GHC).",
+    "website": "https://www.haskell.org",
+    "documentation": "https://www.haskell.org/documentation/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["ghc", "cabal", "stack"],
+    "versionCommand": ["--version"],
+    "versionPattern": "version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "ghc", "arguments": ["--version"], "versionPattern": "version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "chocolatey", "id": "choco-ghc", "label": "Chocolatey · ghc", "packageManager": "choco", "packageId": "ghc", "requiresElevation": true },
+      { "kind": "winget", "id": "winget-stack", "label": "winget · Stack", "packageManager": "winget", "packageId": "Haskell.Stack", "requiresElevation": false }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "GHCup", "url": "https://www.haskell.org/ghcup/" }
+    ],
+    "notes": "On Windows, GHCup is the vendor-recommended installer. DevPilot detects existing GHC installations and can install GHC through Chocolatey.",
+    "tags": ["haskell", "functional", "compiler"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "zig",
+    "name": "Zig",
+    "category": "language",
+    "description": "Systems language and C/C++ cross-compiler with a single portable toolchain.",
+    "website": "https://ziglang.org",
+    "documentation": "https://ziglang.org/documentation/master/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["zig"],
+    "versionCommand": ["version"],
+    "versionPattern": "^(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "zig", "arguments": ["version"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-zig", "label": "winget · Zig", "packageManager": "winget", "packageId": "zig.zig", "requiresElevation": false },
+      { "kind": "scoop", "id": "scoop-zig", "label": "Scoop · zig", "packageManager": "scoop", "packageId": "zig" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Zig downloads", "url": "https://ziglang.org/download/" }
+    ],
+    "tags": ["zig", "systems", "compiler"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "julia",
+    "name": "Julia",
+    "category": "language",
+    "description": "High-performance technical computing language with multiple dispatch.",
+    "website": "https://julialang.org",
+    "documentation": "https://docs.julialang.org",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["julia"],
+    "versionCommand": ["--version"],
+    "versionPattern": "julia version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "julia", "arguments": ["--version"], "versionPattern": "julia version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-julia", "label": "winget · Julia", "packageManager": "winget", "packageId": "Julialang.Julia", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-julia", "label": "Chocolatey · julia", "packageManager": "choco", "packageId": "julia", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Julia downloads", "url": "https://julialang.org/downloads/" }
+    ],
+    "tags": ["julia", "scientific", "data"]
+  }
+]

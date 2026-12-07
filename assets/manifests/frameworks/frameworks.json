@@ -1,0 +1,1370 @@
+{
+  "schema": "devpilot.frameworks.v1",
+  "items": [
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "spa"
+      ],
+      "installInstructions": [
+        "Install a Node.js LTS runtime from SDKs & Runtimes.",
+        "Create a project with the official scaffolder: npm create vite@latest my-app -- --template react-ts",
+        "Install dependencies with npm install inside the project folder.",
+        "Start the dev server with npm run dev."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "create",
+        "vite@latest",
+        "--",
+        "--template",
+        "react-ts"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_react",
+        "name": "React",
+        "category": "framework",
+        "description": "Component-based UI library for web and native interfaces, maintained by Meta.",
+        "website": "https://react.dev",
+        "documentation": "https://react.dev/learn",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "React documentation",
+            "url": "https://react.dev/learn"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "React tooling runs on Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "spa"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Scaffold with npm create vue@latest.",
+        "Install with npm install and run with npm run dev."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "create",
+        "vue@latest"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_vue",
+        "name": "Vue",
+        "category": "framework",
+        "description": "Progressive JavaScript framework for building user interfaces with single-file components.",
+        "website": "https://vuejs.org",
+        "documentation": "https://vuejs.org/guide/introduction.html",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Vue guide",
+            "url": "https://vuejs.org/guide/introduction.html"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "Vue CLI/Vite require Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "spa"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS and the Angular CLI: npm install -g @angular/cli",
+        "Create a workspace with ng new my-app.",
+        "Serve with ng serve."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "install",
+        "-g",
+        "@angular/cli"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_angular",
+        "name": "Angular",
+        "category": "framework",
+        "description": "Opinionated TypeScript framework with dependency injection, routing and CLI tooling by Google.",
+        "website": "https://angular.dev",
+        "documentation": "https://angular.dev/overview",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "ng"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Angular docs",
+            "url": "https://angular.dev/overview"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18.19",
+          "reason": "Angular CLI requires Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "spa"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Create a project with npm create svelte@latest my-app.",
+        "Choose SvelteKit, install dependencies, then npm run dev."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "create",
+        "svelte@latest"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_svelte",
+        "name": "Svelte",
+        "category": "framework",
+        "description": "Compiler-first UI framework that turns components into highly optimised JavaScript (SvelteKit for apps).",
+        "website": "https://svelte.dev",
+        "documentation": "https://svelte.dev/docs",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Svelte documentation",
+            "url": "https://svelte.dev/docs"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "Svelte tooling runs on Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "ssr"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Scaffold with npx create-next-app@latest my-app.",
+        "Run the dev server with npm run dev."
+      ],
+      "scaffoldCommand": [
+        "npx",
+        "create-next-app@latest"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_nextjs",
+        "name": "Next.js",
+        "category": "framework",
+        "description": "React framework by Vercel with server components, routing, SSR and static generation.",
+        "website": "https://nextjs.org",
+        "documentation": "https://nextjs.org/docs",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Next.js docs",
+            "url": "https://nextjs.org/docs"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18.17",
+          "reason": "Next.js requires Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "ssr"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Scaffold with npx nuxi@latest init my-app.",
+        "Install dependencies and run npm run dev."
+      ],
+      "scaffoldCommand": [
+        "npx",
+        "nuxi@latest",
+        "init"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_nuxt",
+        "name": "Nuxt",
+        "category": "framework",
+        "description": "Vue framework with file-based routing, server routes and universal rendering.",
+        "website": "https://nuxt.com",
+        "documentation": "https://nuxt.com/docs",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Nuxt documentation",
+            "url": "https://nuxt.com/docs"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18.17",
+          "reason": "Nuxt requires Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "static"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Scaffold with npm create astro@latest my-app.",
+        "Run npm run dev for the local server."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "create",
+        "astro@latest"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_astro",
+        "name": "Astro",
+        "category": "framework",
+        "description": "Content-focused framework that ships zero JavaScript by default and supports islands from React, Vue and Svelte.",
+        "website": "https://astro.build",
+        "documentation": "https://docs.astro.build",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Astro documentation",
+            "url": "https://docs.astro.build"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18.17.1",
+          "reason": "Astro requires Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "web",
+        "spa"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Scaffold with npx degit solidjs/templates/ts my-app or npm create vite@latest with the solid template.",
+        "Install dependencies and run npm run dev."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_solidjs",
+        "name": "SolidJS",
+        "category": "framework",
+        "description": "Fine-grained reactive UI library with JSX and no virtual DOM.",
+        "website": "https://www.solidjs.com",
+        "documentation": "https://docs.solidjs.com",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "SolidJS docs",
+            "url": "https://docs.solidjs.com"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "SolidJS tooling runs on Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "php",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install PHP 8.2+ and Composer.",
+        "Create a project: composer create-project laravel/laravel my-app.",
+        "Run php artisan serve from the project folder.",
+        "A database (MySQL/PostgreSQL/SQLite) is required for persistence."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_laravel",
+        "name": "Laravel",
+        "category": "framework",
+        "description": "PHP web framework with Eloquent ORM, queues, scheduling and Artisan CLI.",
+        "website": "https://laravel.com",
+        "documentation": "https://laravel.com/docs",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "php",
+          "composer"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Laravel documentation",
+            "url": "https://laravel.com/docs/installation"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "php",
+          "versionConstraint": ">=8.2",
+          "reason": "Laravel 11 requires PHP 8.2+."
+        },
+        {
+          "toolId": "composer",
+          "reason": "Composer installs Laravel and its dependencies."
+        }
+      ]
+    },
+    {
+      "ecosystem": "php",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install PHP 8.2+ and Composer.",
+        "Create a project: composer create-project symfony/skeleton my-app.",
+        "Run symfony server:start or use the built-in PHP server."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_symfony",
+        "name": "Symfony",
+        "category": "framework",
+        "description": "Reusable PHP components and a full-stack framework with dependency injection and bundles.",
+        "website": "https://symfony.com",
+        "documentation": "https://symfony.com/doc/current/index.html",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "php",
+          "composer"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Symfony docs",
+            "url": "https://symfony.com/doc/current/index.html"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "php",
+          "versionConstraint": ">=8.2",
+          "reason": "Modern Symfony requires PHP 8.2+."
+        },
+        {
+          "toolId": "composer",
+          "reason": "Composer installs Symfony."
+        }
+      ]
+    },
+    {
+      "ecosystem": "python",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install Python 3.10+.",
+        "Create a virtual environment: python -m venv .venv",
+        "Install Django: python -m pip install django",
+        "Start a project: django-admin startproject myapp"
+      ],
+      "scaffoldCommand": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "django"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_django",
+        "name": "Django",
+        "category": "framework",
+        "description": "Batteries-included Python web framework with an ORM, admin and migrations.",
+        "website": "https://www.djangoproject.com",
+        "documentation": "https://docs.djangoproject.com",
+        "license": "BSD-3-Clause",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "python"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Django docs",
+            "url": "https://docs.djangoproject.com/en/stable/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "python",
+          "versionConstraint": ">=3.10",
+          "reason": "Django 5 requires Python 3.10+."
+        }
+      ]
+    },
+    {
+      "ecosystem": "python",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install Python 3.9+.",
+        "Create a virtual environment and run python -m pip install flask.",
+        "Use the official quickstart to create app.py."
+      ],
+      "scaffoldCommand": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "flask"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_flask",
+        "name": "Flask",
+        "category": "framework",
+        "description": "Minimal WSGI micro-framework for Python with a large extension ecosystem.",
+        "website": "https://flask.palletsprojects.com",
+        "documentation": "https://flask.palletsprojects.com",
+        "license": "BSD-3-Clause",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "python"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Flask docs",
+            "url": "https://flask.palletsprojects.com/en/stable/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "python",
+          "versionConstraint": ">=3.9",
+          "reason": "Flask requires Python 3.9+."
+        }
+      ]
+    },
+    {
+      "ecosystem": "python",
+      "platforms": [
+        "backend",
+        "api"
+      ],
+      "installInstructions": [
+        "Install Python 3.8+.",
+        "Create a virtual environment and install: python -m pip install \"fastapi[standard]\"",
+        "Run with fastapi dev."
+      ],
+      "scaffoldCommand": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "fastapi[standard]"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_fastapi",
+        "name": "FastAPI",
+        "category": "framework",
+        "description": "Async Python web framework for typed REST APIs with automatic OpenAPI docs.",
+        "website": "https://fastapi.tiangolo.com",
+        "documentation": "https://fastapi.tiangolo.com",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "python"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "FastAPI docs",
+            "url": "https://fastapi.tiangolo.com"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "python",
+          "versionConstraint": ">=3.8",
+          "reason": "FastAPI requires Python 3.8+."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "backend",
+        "api"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Create a project and install: npm install express",
+        "Start the server with node index.js or the official Express generator."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_express",
+        "name": "Express",
+        "category": "framework",
+        "description": "Minimal and flexible Node.js HTTP framework.",
+        "website": "https://expressjs.com",
+        "documentation": "https://expressjs.com/en/guide/routing.html",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "node"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Express guide",
+            "url": "https://expressjs.com/en/guide/routing.html"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "Express runs on Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "backend",
+        "api"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Install the CLI: npm install -g @nestjs/cli",
+        "Create a project: nest new my-app"
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "install",
+        "-g",
+        "@nestjs/cli"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_nestjs",
+        "name": "NestJS",
+        "category": "framework",
+        "description": "Progressive Node.js framework with TypeScript-first dependency injection and module structure.",
+        "website": "https://nestjs.com",
+        "documentation": "https://docs.nestjs.com",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "nest"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "NestJS docs",
+            "url": "https://docs.nestjs.com"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=20",
+          "reason": "NestJS 10+ requires Node.js 20."
+        }
+      ]
+    },
+    {
+      "ecosystem": "java",
+      "platforms": [
+        "backend",
+        "api"
+      ],
+      "installInstructions": [
+        "Install JDK 17 or 21.",
+        "Generate a project with Spring Initializr (start.spring.io).",
+        "Build with the included Gradle or Maven wrapper."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_spring_boot",
+        "name": "Spring Boot",
+        "category": "framework",
+        "description": "Opinionated Spring framework for production-ready Java services with embedded servers.",
+        "website": "https://spring.io/projects/spring-boot",
+        "documentation": "https://docs.spring.io/spring-boot/",
+        "license": "Apache-2.0",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "java"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Spring Initializr",
+            "url": "https://start.spring.io"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "java",
+          "versionConstraint": ">=17",
+          "reason": "Spring Boot 3 requires JDK 17+."
+        }
+      ]
+    },
+    {
+      "ecosystem": "dotnet",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install the .NET SDK (8.0 or later).",
+        "Create an app: dotnet new webapi",
+        "Run with dotnet run."
+      ],
+      "scaffoldCommand": [
+        "dotnet",
+        "new",
+        "webapi"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_aspnet_core",
+        "name": "ASP.NET Core",
+        "category": "framework",
+        "description": "Cross-platform .NET web framework with minimal APIs, MVC and Blazor.",
+        "website": "https://dotnet.microsoft.com/apps/aspnet",
+        "documentation": "https://learn.microsoft.com/aspnet/core/",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "dotnet"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "ASP.NET Core docs",
+            "url": "https://learn.microsoft.com/aspnet/core/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "dotnet_sdk",
+          "versionConstraint": ">=8",
+          "reason": "ASP.NET Core is delivered by the .NET SDK."
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install Ruby 3.1+ (RubyInstaller on Windows, including the MSYS2 DevKit).",
+        "Install Rails: gem install rails",
+        "Create an app: rails new my-app"
+      ],
+      "scaffoldCommand": [
+        "gem",
+        "install",
+        "rails"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_rails",
+        "name": "Ruby on Rails",
+        "category": "framework",
+        "description": "Full-stack Ruby web framework with convention over configuration and Active Record.",
+        "website": "https://rubyonrails.org",
+        "documentation": "https://guides.rubyonrails.org",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "ruby",
+          "rails"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Rails guides",
+            "url": "https://guides.rubyonrails.org"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "ruby",
+          "versionConstraint": ">=3.1",
+          "reason": "Rails 7.1 requires Ruby 3.1+."
+        }
+      ]
+    },
+    {
+      "ecosystem": "elixir",
+      "platforms": [
+        "backend",
+        "web"
+      ],
+      "installInstructions": [
+        "Install Erlang/OTP and Elixir.",
+        "Install the Phoenix archive: mix archive.install hex phx_new",
+        "Create an app: mix phx.new my_app"
+      ],
+      "scaffoldCommand": [
+        "mix",
+        "archive.install",
+        "hex",
+        "phx_new"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_phoenix",
+        "name": "Phoenix",
+        "category": "framework",
+        "description": "Productive Elixir web framework with real-time channels and LiveView.",
+        "website": "https://www.phoenixframework.org",
+        "documentation": "https://hexdocs.pm/phoenix/",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64"
+          ]
+        },
+        "executables": [
+          "mix"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Phoenix docs",
+            "url": "https://hexdocs.pm/phoenix/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "elixir",
+          "versionConstraint": ">=1.14",
+          "reason": "Phoenix requires Elixir."
+        }
+      ]
+    },
+    {
+      "ecosystem": "dart",
+      "platforms": [
+        "mobile",
+        "web",
+        "desktop"
+      ],
+      "installInstructions": [
+        "Install the Flutter SDK from SDKs & Runtimes.",
+        "Run flutter doctor to verify the toolchain.",
+        "Create a project: flutter create my_app",
+        "Run on a device with flutter run."
+      ],
+      "scaffoldCommand": [
+        "flutter",
+        "create"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_flutter",
+        "name": "Flutter",
+        "category": "framework",
+        "description": "Google's UI toolkit for building mobile, web and desktop apps from a single Dart codebase.",
+        "website": "https://flutter.dev",
+        "documentation": "https://docs.flutter.dev",
+        "license": "BSD-3-Clause",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "flutter"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Flutter docs",
+            "url": "https://docs.flutter.dev"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "flutter_sdk",
+          "reason": "Flutter projects require the Flutter SDK."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "mobile"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Create an app: npx create-expo-app my-app (or npx @react-native-community/cli init).",
+        "Android builds need the Android SDK and JDK 17."
+      ],
+      "scaffoldCommand": [
+        "npx",
+        "create-expo-app"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_react_native",
+        "name": "React Native",
+        "category": "framework",
+        "description": "Framework for native mobile apps using React and JavaScript/TypeScript.",
+        "website": "https://reactnative.dev",
+        "documentation": "https://reactnative.dev/docs/getting-started",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "npx"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "React Native setup",
+            "url": "https://reactnative.dev/docs/environment-setup"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "React Native tooling requires Node.js."
+        },
+        {
+          "toolId": "java",
+          "versionConstraint": ">=17",
+          "optional": true,
+          "reason": "Android builds require JDK 17."
+        },
+        {
+          "toolId": "android_sdk",
+          "optional": true,
+          "reason": "Android builds require the Android SDK."
+        }
+      ]
+    },
+    {
+      "ecosystem": "dotnet",
+      "platforms": [
+        "mobile",
+        "desktop"
+      ],
+      "installInstructions": [
+        "Install the .NET SDK and the .NET MAUI workload: dotnet workload install maui",
+        "Create an app: dotnet new maui",
+        "Windows builds require the Windows SDK and Visual Studio Build Tools."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_dotnet_maui",
+        "name": ".NET MAUI",
+        "category": "framework",
+        "description": "Cross-platform framework for Android, iOS, macOS and Windows desktop apps with C# and XAML.",
+        "website": "https://learn.microsoft.com/dotnet/maui/",
+        "documentation": "https://learn.microsoft.com/dotnet/maui/",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "dotnet"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "MAUI documentation",
+            "url": "https://learn.microsoft.com/dotnet/maui/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "dotnet_sdk",
+          "versionConstraint": ">=8",
+          "reason": ".NET MAUI requires the .NET SDK 8+."
+        },
+        {
+          "toolId": "windows_sdk",
+          "optional": true,
+          "reason": "Windows targets require the Windows SDK."
+        }
+      ]
+    },
+    {
+      "ecosystem": "node",
+      "platforms": [
+        "desktop"
+      ],
+      "installInstructions": [
+        "Install Node.js LTS.",
+        "Install the Electron Forge CLI: npm init electron-app@latest my-app",
+        "Package with Electron Forge or Electron Builder."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "init",
+        "electron-app@latest"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_electron",
+        "name": "Electron",
+        "category": "framework",
+        "description": "Desktop app framework combining Chromium and Node.js.",
+        "website": "https://www.electronjs.org",
+        "documentation": "https://www.electronjs.org/docs/latest/",
+        "license": "MIT",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "npx"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Electron documentation",
+            "url": "https://www.electronjs.org/docs/latest/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "nodejs",
+          "versionConstraint": ">=18",
+          "reason": "Electron tooling requires Node.js."
+        }
+      ]
+    },
+    {
+      "ecosystem": "rust",
+      "platforms": [
+        "desktop"
+      ],
+      "installInstructions": [
+        "Install the Rust toolchain and Cargo.",
+        "On Windows install the WebView2 runtime and MSVC build tools.",
+        "Scaffold with npm create tauri-app@latest or cargo install create-tauri-app."
+      ],
+      "scaffoldCommand": [
+        "npm",
+        "create",
+        "tauri-app@latest"
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_tauri",
+        "name": "Tauri",
+        "category": "framework",
+        "description": "Lightweight desktop app framework using the OS WebView with a Rust backend.",
+        "website": "https://tauri.app",
+        "documentation": "https://tauri.app/start/",
+        "license": "MIT OR Apache-2.0",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "cargo"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "Tauri prerequisites",
+            "url": "https://tauri.app/start/prerequisites/"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "rust",
+          "reason": "Tauri's backend is written in Rust."
+        },
+        {
+          "toolId": "cmake",
+          "optional": true,
+          "reason": "Tauri can require CMake for native dependencies."
+        }
+      ]
+    },
+    {
+      "ecosystem": "java",
+      "platforms": [
+        "android",
+        "desktop"
+      ],
+      "installInstructions": [
+        "Install JDK 17 and the Android SDK.",
+        "Kotlin Multiplatform projects are created with the KMP wizard or IntelliJ IDEA plugin.",
+        "Gradle wrapper drives the build."
+      ],
+      "tool": {
+        "manifestVersion": 1,
+        "id": "framework_kotlin_multiplatform",
+        "name": "Kotlin Multiplatform",
+        "category": "framework",
+        "description": "Share Kotlin code across Android, iOS, desktop and web targets.",
+        "website": "https://kotlinlang.org/docs/multiplatform.html",
+        "documentation": "https://kotlinlang.org/docs/multiplatform.html",
+        "license": "Apache-2.0",
+        "platforms": {
+          "windows": true,
+          "linux": true,
+          "macos": true,
+          "architectures": [
+            "x64",
+            "arm64"
+          ]
+        },
+        "executables": [
+          "gradle"
+        ],
+        "detection": [],
+        "providers": [],
+        "capabilities": [],
+        "resources": [
+          {
+            "label": "KMP documentation",
+            "url": "https://kotlinlang.org/docs/multiplatform.html"
+          }
+        ]
+      },
+      "requires": [
+        {
+          "toolId": "java",
+          "versionConstraint": ">=17",
+          "reason": "Gradle and KMP require JDK 17."
+        },
+        {
+          "toolId": "gradle",
+          "optional": true,
+          "reason": "Project builds use the Gradle wrapper."
+        }
+      ]
+    }
+  ]
+}

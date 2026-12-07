@@ -95,9 +95,20 @@ jobs:
       - name: Run tests
         shell: bash
         run: |
-          set -o pipefail
-          if ! flutter test --reporter expanded 2>&1 | tee tests.log; then
-            echo "::error title=tests failed::$(grep -E '^[0-9:]+ \+[0-9]+.*(Some tests failed|\[E\])' tests.log | tail -5 | tr '\n' ' ')"
+          set +e
+          flutter test --reporter expanded > tests.log 2>&1
+          status=$?
+          touch tests.log
+          tail -40 tests.log
+          if [ "$status" -ne 0 ]; then
+            # One annotation per failing test so the details survive.
+            grep -E '\[E\]$' tests.log | sed -E 's#^\([0-9:]+\) \+[0-9]+ -[0-9]+: ##' | head -25 | while IFS= read -r line; do
+              echo "::error title=failing test::${line}"
+            done
+            while IFS= read -r msg; do
+              echo "::error title=assertion::${msg}"
+            done < <(grep -E '^  (Expected|Actual|Which|Bad state|.*Throws|.*was not)' tests.log | head -25)
+            echo "::error title=test summary::$(grep -c '\[E\]' tests.log) failing; $(tail -3 tests.log | tr '\n' ' ')"
             exit 1
           fi
 

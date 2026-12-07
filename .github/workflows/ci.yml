@@ -57,21 +57,27 @@ jobs:
       - name: Static analysis
         shell: bash
         run: |
-          flutter analyze --no-fatal-infos --fatal-warnings > analyze.log 2>&1 || status=$?
-          cat analyze.log
-          if [ "${status:-0}" != "0" ]; then
-            # One annotation per problem: workflow logs are not reachable from
-            # every environment, annotations are, and they are not truncated.
-            grep -o 'error • .*' analyze.log | head -12 | while IFS= read -r line; do
+          set +e
+          flutter analyze --no-fatal-infos --fatal-warnings > analyze.log 2>&1
+          status=$?
+          touch analyze.log
+          cat analyze.log || true
+          echo "analyze exit status: $status"
+          if [ "$status" -ne 0 ]; then
+            grep -o 'error • .*' analyze.log 2>/dev/null | head -12 | while IFS= read -r line; do
               echo "::error title=analyze::${line}"
             done
-            grep -o 'warning • .*' analyze.log | head -14 | while IFS= read -r line; do
+            grep -o 'warning • .*' analyze.log 2>/dev/null | head -14 | while IFS= read -r line; do
               echo "::error title=warning::${line}"
             done
-            echo "::error title=analyze summary::status=$status; $(grep -c 'error •' analyze.log) errors, $(grep -c 'warning •' analyze.log) warnings, $(grep -c 'info •' analyze.log) infos; tail: $(tail -c 400 analyze.log | tr '\n' ' ')"
+            errors=$(grep -c 'error •' analyze.log 2>/dev/null || echo 0)
+            warnings=$(grep -c 'warning •' analyze.log 2>/dev/null || echo 0)
+            infos=$(grep -c 'info •' analyze.log 2>/dev/null || echo 0)
+            tail_text=$(tail -c 500 analyze.log | tr '\n' ' ')
+            echo "::error title=analyze summary::status=$status errors=$errors warnings=$warnings infos=$infos :: $tail_text"
             exit 1
           fi
-          echo "::notice title=analyze::no errors or warnings"
+          echo "::notice title=analyze::clean (no errors or warnings)"
 
       - name: Report lint infos (advisory)
         if: always()

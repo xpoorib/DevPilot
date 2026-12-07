@@ -37,7 +37,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
-  test: ^1.25.8
+  # Keep in lockstep with the `test_api` version pinned by flutter_test in the
+  # pinned SDK (3.24.5). Newer `test` releases require test_api 0.7.3+, which
+  # makes the whole dependency graph unsolvable.
+  test: ^1.25.7
 
 flutter:
   uses-material-design: true

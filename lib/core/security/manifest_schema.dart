@@ -31,7 +31,7 @@ class ManifestValidationResult {
 
 /// Validates and normalises tool manifests.
 class ManifestSchema {
-  ManifestSchema({this.policy = const CommandPolicy()});
+  const ManifestSchema({this.policy = const CommandPolicy()});
 
   final CommandPolicy policy;
 

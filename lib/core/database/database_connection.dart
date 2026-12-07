@@ -17,6 +17,9 @@ import 'package:devpilot/core/database/migrations.dart';
 
 /// Wraps a [Database] with DevPilot-specific pragmas and migration handling.
 class DevPilotDatabase {
+  /// Sentinel path that opens a private in-memory database (used by tests).
+  static const String inMemoryDatabasePath = ':memory:';
+
   DevPilotDatabase._(this._database, this.path, this.errorHandler);
 
   final Database _database;

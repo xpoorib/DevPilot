@@ -37,7 +37,15 @@ jobs:
           dart --version
 
       - name: Install dependencies
-        run: flutter pub get
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter pub get 2>&1 | tee pub-get.log; then
+            # Surface the failure as an annotation: workflow logs are not always
+            # reachable from every environment, but annotations are.
+            echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
+            exit 1
+          fi
 
       # Advisory until the tree has been formatted once by a machine with the
       # SDK installed. It reports drift without blocking a correctness fix.
@@ -46,13 +54,25 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Static analysis
-        run: flutter analyze --fatal-infos
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter analyze --fatal-infos 2>&1 | tee analyze.log; then
+            echo "::error title=analyze failed::$(tail -c 3000 analyze.log | tr '\n' ' ')"
+            exit 1
+          fi
 
       - name: Validate bundled manifests
         run: python3 scripts/validate_manifests.py
 
       - name: Run tests
-        run: flutter test --reporter expanded
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter test --reporter expanded 2>&1 | tee tests.log; then
+            echo "::error title=tests failed::$(grep -E '^[0-9:]+ \+[0-9]+.*(Some tests failed|\[E\])' tests.log | tail -5 | tr '\n' ' ')"
+            exit 1
+          fi
 
       - name: Upload test failures
         if: failure()
@@ -81,7 +101,15 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        run: flutter pub get
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter pub get 2>&1 | tee pub-get.log; then
+            # Surface the failure as an annotation: workflow logs are not always
+            # reachable from every environment, but annotations are.
+            echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
+            exit 1
+          fi
 
       - name: Enable Windows desktop
         run: flutter config --enable-windows-desktop

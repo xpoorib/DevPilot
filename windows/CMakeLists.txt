@@ -45,6 +45,22 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_definitions(${TARGET} PRIVATE "$<$<CONFIG:Debug>:_DEBUG>")
 endfunction()
 
+# === Vendored SQLite ===
+# sqlite3_flutter_libs fetches its amalgamation from sqlite.org at configure
+# time. That makes `flutter build windows` depend on one external host, and a
+# network that resets the TLS handshake fails the build in a download step that
+# says nothing about the application. Point FetchContent at the copy committed
+# under third_party/ instead; FETCHCONTENT_SOURCE_DIR_<NAME> makes it skip both
+# the download and the update. See third_party/sqlite3/README.md for provenance.
+#
+# Guarded because a user may still supply their own override on the command
+# line, and because the directory is only needed for Windows desktop builds.
+set(DEVPILOT_SQLITE3_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../third_party/sqlite3")
+if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_SQLITE3 AND EXISTS "${DEVPILOT_SQLITE3_SOURCE_DIR}/sqlite3.c")
+  set(FETCHCONTENT_SOURCE_DIR_SQLITE3 "${DEVPILOT_SQLITE3_SOURCE_DIR}" CACHE PATH
+    "Vendored SQLite amalgamation used instead of downloading from sqlite.org" FORCE)
+endif()
+
 # Flutter library and tool build rules.
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})

@@ -28,6 +28,37 @@ flutter run -d windows
 flutter build windows --release
 ```
 
+The Windows build needs no network access. `sqlite3_flutter_libs` compiles
+`sqlite3.dll` from the amalgamation committed under `third_party/sqlite3/`
+(see its README for provenance and checksums); `windows/CMakeLists.txt` points
+`FETCHCONTENT_SOURCE_DIR_SQLITE3` at that copy so CMake never downloads it. If
+you need to build against a different SQLite, pass your own override:
+
+```powershell
+flutter build windows --release -- \
+  -DFETCHCONTENT_SOURCE_DIR_SQLITE3=C:/path/to/sqlite-amalgamation
+```
+
+`flutter build windows` does not forward extra arguments, so for an ad-hoc
+configure use `cmake -S windows -B build/windows/x64 -G "Visual Studio 17 2022"
+-A x64 -DFETCHCONTENT_SOURCE_DIR_SQLITE3=...` directly.
+
+### Why the build was failing on some networks
+
+Before the amalgamation was vendored, the plugin ran this during configure:
+
+```cmake
+FetchContent_Declare(sqlite3 URL https://sqlite.org/2026/sqlite-autoconf-3520000.tar.gz)
+```
+
+Any machine that could not complete a TLS handshake with `sqlite.org` — a
+corporate proxy, a TLS-inspecting middlebox, a restrictive egress policy — failed
+with `CUSTOMBUILD : error : downloading ... status_code: 35` and then `MSB8066`,
+which reads like a compiler error but is a download error. Vendoring removes the
+dependency. The version the *plugin* asks for is irrelevant once the override is
+set, which is why `pubspec.lock` is committed: without it the plugin version, and
+therefore that URL, changed on every fresh `flutter pub get`.
+
 ## Project layout
 
 See [ARCHITECTURE.md](ARCHITECTURE.md). The rules that matter while editing:

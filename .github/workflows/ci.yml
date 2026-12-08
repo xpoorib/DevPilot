@@ -159,6 +159,35 @@ jobs:
       - name: Enable Windows desktop
         run: flutter config --enable-windows-desktop
 
+      # The Windows build compiles SQLite from source. Which amalgamation gets
+      # compiled is decided by the resolved sqlite3_flutter_libs version, so
+      # report it: if a build ever breaks on a sqlite.org URL, this line says
+      # which plugin release changed it. The lockfile is committed, so this
+      # should agree with it.
+      - name: Report resolved native dependencies
+        shell: bash
+        run: |
+          flutter pub deps --style=compact 2>/dev/null \
+            | grep -E '^- (sqlite3|sqlite3_flutter_libs) ' || true
+          if [ -f pubspec.lock ]; then
+            echo "pubspec.lock is committed"
+          else
+            echo "::warning title=no pubspec.lock::Dependency versions are not pinned; \
+          the resolved SQLite plugin (and the amalgamation it asks for) can change \
+          between builds."
+          fi
+
+      # Upload the lockfile the build actually used when the repository has none.
+      # Regenerating it needs a machine with the SDK, so this is how a real lock
+      # gets produced rather than hand-written.
+      - name: Upload resolved lockfile
+        if: hashFiles('pubspec.lock') == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pubspec-lock
+          path: pubspec.lock
+          if-no-files-found: ignore
+
       - name: Locate Visual Studio
         shell: pwsh
         run: |

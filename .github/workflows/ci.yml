@@ -277,7 +277,29 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/build_installer.ps1 -SkipBuild -OutputDir dist
-          if (-not (Test-Path 'dist/*.exe')) { Write-Error 'No installer produced'; exit 1 }
+
+          # Assert the output is a real, non-trivial PE executable. A file
+          # merely existing proves nothing: ISCC can be handed a source folder
+          # and still emit a stub if the script is wrong.
+          $exe = Get-ChildItem dist -Filter '*.exe' | Select-Object -First 1
+          if (-not $exe) { Write-Error 'No installer produced in dist'; exit 1 }
+
+          $fs = [System.IO.File]::OpenRead($exe.FullName)
+          try {
+            $head = New-Object byte[] 2
+            [void]$fs.Read($head, 0, 2)
+          } finally { $fs.Close() }
+          if ($head[0] -ne 0x4D -or $head[1] -ne 0x5A) {
+            Write-Error "$($exe.Name) is not a PE executable (no MZ header)"
+            exit 1
+          }
+          if ($exe.Length -lt 5MB) {
+            Write-Error "$($exe.Name) is only $([math]::Round($exe.Length/1MB,1)) MB, which is too small to contain the Flutter runtime"
+            exit 1
+          }
+          $hash = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash
+          Write-Host "verified: $($exe.Name), $([math]::Round($exe.Length/1MB,1)) MB, SHA256 $hash"
+          echo "::notice title=installer::Compiled $($exe.Name) ($([math]::Round($exe.Length/1MB,1)) MB, SHA256 $hash)" 
 
       - name: Upload installer
         uses: actions/upload-artifact@v4

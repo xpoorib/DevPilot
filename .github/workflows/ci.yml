@@ -258,3 +258,31 @@ jobs:
           path: build/windows/x64/runner/Release/
           if-no-files-found: error
           retention-days: 14
+
+      # The installer is part of the deliverable, so compiling it is part of CI.
+      # This does not publish anything; a tag push is what creates a release.
+      # Without this job the .iss would only ever be exercised by a release, and
+      # a broken packaging step would be found at the worst possible moment.
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            winget install --id JRSoftware.InnoSetup -e --silent `
+              --accept-package-agreements --accept-source-agreements
+          }
+          if (-not (Test-Path $iscc)) { Write-Error 'ISCC.exe not found after install'; exit 1 }
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          ./scripts/build_installer.ps1 -SkipBuild -OutputDir dist
+          if (-not (Test-Path 'dist/*.exe')) { Write-Error 'No installer produced'; exit 1 }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpilot-windows-x64-setup
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 14

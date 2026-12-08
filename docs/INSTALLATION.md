@@ -1,14 +1,13 @@
 # Installation
 
 DevPilot ships as a Windows x64 desktop application. Two forms are supported:
-a portable folder and a per-machine installer.
+a portable folder and an installer.
 
-> **Status note.** The build and packaging steps below are the documented,
-> scripted release procedure for this repository. The Windows binaries are
-> produced by the `build-windows` CI job and by the commands in this document;
-> they are not committed to the repository. A release should only be published
-> after the checklist at the end of this page has been executed on a clean
-> Windows machine.
+> **Status note.** Neither form is committed to the repository. The portable zip
+> is produced by the `build-windows` CI job; the installer is produced by the
+> `Release` workflow (or `scripts/build_installer.ps1` locally). No release has
+> been published from this repository yet, so there is nothing to download — the
+> sections below are how you produce either one yourself.
 
 ---
 
@@ -47,55 +46,71 @@ own uninstallers.
 
 ## Installer (Inno Setup)
 
-The repository is set up so an installer can be produced from the same release
-build. Inno Setup 6 is required (`winget install JRSoftware.InnoSetup`).
+`installer/devpilot.iss` is the installer definition. It is real, checked in and
+used by CI — not a template to copy.
 
-`installer/devpilot.iss` (create this file when packaging a release):
-
-```ini
-#define AppName "DevPilot"
-#define AppVersion "0.1.0"
-#define AppPublisher "DevPilot contributors"
-#define AppExeName "devpilot.exe"
-
-[Setup]
-AppId={{8E2D3C41-5B7A-4C0E-9F1D-DEVPILOT00001}
-AppName={#AppName}
-AppVersion={#AppVersion}
-AppPublisher={#AppPublisher}
-DefaultDirName={autopf}\{#AppName}
-DefaultGroupName={#AppName}
-OutputBaseFilename=DevPilot-{#AppVersion}-windows-x64-setup
-Compression=lzma2/max
-SolidCompression=yes
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
-PrivilegesRequired=admin
-WizardStyle=modern
-
-[Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
-
-[Files]
-Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-
-[Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
-
-[Run]
-Filename: "{app}\{#AppExeName}"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent
-```
-
-Build:
+### Build it locally
 
 ```powershell
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\devpilot.iss
+# one step: builds the app, finds Inno Setup, compiles, prints the SHA-256
+.\scripts\build_installer.ps1
 ```
+
+The script reads the version from `pubspec.yaml` and passes it to the compiler,
+so the installer name and the packaged build cannot drift apart. Output:
+
+```
+build\installer\DevPilot-<version>-windows-x64-setup.exe
+```
+
+To package an existing build without recompiling:
+
+```powershell
+.\scripts\build_installer.ps1 -SkipBuild
+```
+
+Inno Setup 6 is required (`winget install --id JRSoftware.InnoSetup -e`). The
+script reports where it found `ISCC.exe`, and fails with the install command if
+it cannot find it at all.
+
+### Build it without a Windows machine
+
+The `Release` workflow (`.github/workflows/release.yml`) does the same thing on a
+Windows runner. Either push a tag, or run it by hand:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+A tag push publishes a GitHub release with the installer attached. A manual run
+from the Actions tab only produces the installer as a workflow artifact, which is
+how to check that packaging still works without shipping anything.
+
+The workflow refuses to proceed if the tag disagrees with `pubspec.yaml`, or if
+analysis, tests or the release build fail. There is no path that publishes an
+installer built from untested code.
+
+### What the installer does
+
+| | |
+| --- | --- |
+| Scope | Per-user by default (`%LOCALAPPDATA%\Programs\DevPilot`), no UAC prompt |
+| Machine-wide | Launch the installer as administrator to get `Program Files` |
+| Requires | Windows 10 1809+ (build 17763), x64 |
+| Adds to PATH | **Nothing** |
+| Writes outside its own folder | Nothing, except the app's own `%LOCALAPPDATA%\DevPilot` at runtime |
+| Uninstall | Settings → Apps, or the entry in the Start menu folder |
 
 The installer does not modify the system PATH. DevPilot manages PATH entries
 itself, with backups and confirmation, so an uninstaller that rewrote PATH would
 fight the application's own consistency checks.
+
+Uninstalling removes the program and its bundled `sqlite3.dll`, `flutter_windows.dll`
+and asset data. It does **not** remove `%LOCALAPPDATA%\DevPilot` — that holds your
+activity log, environment backups and project profiles. The uninstaller asks,
+once, whether to delete it; the default answer is No. Tools installed through
+winget, Chocolatey or Scoop are never touched.
 
 ### Signing
 
@@ -161,10 +176,14 @@ Execute on a clean Windows 10 22H2 and Windows 11 machine before tagging.
 - [ ] Update check path: an outdated tool is reported as having an update.
 - [ ] Uninstall DevPilot-managed tool; folder and PATH entry are gone.
 - [ ] Installer installs, launches, upgrades over a previous version, uninstalls.
+- [ ] Uninstall offers to delete `%LOCALAPPDATA%\DevPilot` and defaults to No;
+      choosing Yes removes it, choosing No leaves it intact.
 - [ ] Portable build runs from a path containing spaces.
 - [ ] Screenshots regenerated from the release build and committed to
       `docs/screenshots/` (create the folder with the first release).
-- [ ] CHANGELOG updated; version bumped in `pubspec.yaml` and the installer.
+- [ ] CHANGELOG updated; version bumped in `pubspec.yaml`. Nothing else needs
+      the version: the installer reads it from there, and the release workflow
+      fails if the tag disagrees.
 
 Record the executed checklist (date, OS build, result) in the release notes. A
 release without this record is a development snapshot.

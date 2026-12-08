@@ -175,6 +175,15 @@ flutter run -d windows
 Requirements: Flutter 3.35 or newer (CI pins 3.50.2; Dart 3.8 is the minimum), Visual Studio 2022 or 2026 with the
 "Desktop development with C++" workload, Windows 10 1809 or newer.
 
+To produce a distributable installer (needs Inno Setup 6):
+
+```powershell
+.\scripts\build_installer.ps1
+```
+
+That writes `build\installer\DevPilot-<version>-windows-x64-setup.exe`. Pushing a
+`v*` tag builds the same installer on CI and attaches it to a GitHub release.
+
 Full setup, packaging and troubleshooting: **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**
 and **[docs/INSTALLATION.md](docs/INSTALLATION.md)**.
 

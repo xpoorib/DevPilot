@@ -8,6 +8,18 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- **A real installer.** `installer/devpilot.iss` (Inno Setup 6) replaces the
+  placeholder that `docs/INSTALLATION.md` described but never shipped. Per-user by
+  default with a machine-wide override, x64 only, Windows 10 1809+, and it never
+  edits PATH — DevPilot manages PATH itself. Uninstalling leaves
+  `%LOCALAPPDATA%\DevPilot` alone unless the user opts to delete it, and the
+  prompt defaults to keeping it.
+- `scripts/build_installer.ps1` builds the app, reads the version from
+  `pubspec.yaml`, locates `ISCC.exe` through the registry, conventional paths and
+  PATH, compiles the installer, and prints its SHA-256.
+- `.github/workflows/release.yml` builds and publishes the installer on a `v*` tag,
+  or as a workflow artifact on demand. It refuses to package when the tag
+  disagrees with `pubspec.yaml`, or when analysis, tests or the release build fail.
 - Vendored the SQLite 3.54.1 amalgamation under `third_party/sqlite3/` and pointed
   `windows/CMakeLists.txt` at it through `FETCHCONTENT_SOURCE_DIR_SQLITE3`. See
   "Fixed" below for why. Candidates for future work are tracked in

@@ -4,7 +4,7 @@
 
 | Tool | Version | Notes |
 | --- | --- | --- |
-| Flutter | 3.50.2 | Dart 3.14 ships with it. Pinned in CI. |
+| Flutter | 3.35+ | CI pins 3.50.2. 3.35 is the true minimum: it is the first release with `AppBarThemeData` and `InputDecorationThemeData`. Dart 3.8 ships with it. |
 | Visual Studio 2022 | 17.6+ | "Desktop development with C++" workload is required for the Windows runner. |
 | Windows SDK | 10.0.19041+ | |
 | Python | 3.9+ | Only for `scripts/validate_manifests.py` and icon generation. Not a runtime dependency. |
@@ -163,7 +163,9 @@ the complete process output for that run.
 1. Format check, `flutter analyze --fatal-infos`, manifest validation, tests.
 2. Windows release build on success.
 
-Both jobs pin Flutter 3.50.2. A change that only passes on a newer SDK should be
+Both jobs pin Flutter 3.50.2, which is the version the theme code was verified
+against. `pubspec.yaml` allows 3.35 and newer so a slightly older SDK still
+resolves. A change that only passes on a newer SDK should be
 avoided; if a newer API is required, bump the pin and both jobs together.
 
 Notes for anyone debugging CI:

@@ -23,8 +23,14 @@ All notable changes are documented here. The format follows
   `AppBarTheme` and `InputDecorationTheme` are `InheritedTheme` widgets now, and
   the data classes took the `*ThemeData` names. `lib/shared/themes/app_theme.dart`
   builds the `*ThemeData` types. There is no source form that compiles against
-  both sides of that rename (`CardThemeData` does not exist at all in 3.24.5),
-  which is why the floor in `pubspec.yaml` moved to Flutter 3.50 / Dart 3.14.
+  both sides of those renames (`CardThemeData` does not exist at all in 3.24.5),
+  which is why the floor in `pubspec.yaml` moved.
+- The floor is **Flutter 3.35 / Dart 3.8**, not the pinned CI version. The rename
+  landed in two steps: `CardThemeData`, `DialogThemeData` and `TabBarThemeData` in
+  3.27, then `AppBarThemeData` and `InputDecorationThemeData` in 3.35. 3.35 is the
+  first release where the file compiles at all. CI pins 3.50.2, which is what the
+  theme code was verified against, but an older SDK between 3.35 and 3.49 resolves
+  and builds.
 - `flutter_lints` 4.0 → 5.0.
 
 ### Fixed

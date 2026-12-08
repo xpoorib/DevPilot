@@ -7,8 +7,11 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.14.0 <4.0.0"
-  flutter: ">=3.50.0"
+  # 3.35 is the first release with AppBarThemeData and InputDecorationThemeData
+  # (CardThemeData/DialogThemeData/TabBarThemeData arrived in 3.27). The app
+  # builds the *ThemeData types, so it cannot go lower. Dart 3.8 ships with 3.35.
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.35.0"
 
 dependencies:
   flutter:
@@ -37,11 +40,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  # flutter_test pins test_api exactly, so `test` has to stay inside the range
-  # that test_api allows. On the pinned SDK (3.50.2) flutter_test uses
-  # test_api 0.7.14, which ^1.25.7 still satisfies; a newer `test` would need
-  # test_api 0.7.16+ and make the graph unsolvable again.
-  test: ^1.25.7
+  # No explicit `test` dependency. Every test imports package:flutter_test, and
+  # nothing imports package:test directly, so flutter_test's own exact `test_api`
+  # pin is the only version that matters. Declaring `test` separately meant two
+  # packages negotiating over test_api, which failed to resolve more than once
+  # with "Failed to update packages".
 
 flutter:
   uses-material-design: true

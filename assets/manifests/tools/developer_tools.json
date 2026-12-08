@@ -1,0 +1,440 @@
+[
+  {
+    "manifestVersion": 1,
+    "id": "git",
+    "name": "Git",
+    "category": "developer_tool",
+    "description": "Distributed version control system, including Git Bash and the credential manager.",
+    "website": "https://git-scm.com",
+    "documentation": "https://git-scm.com/docs",
+    "license": "GPL-2.0-only",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["git"],
+    "versionCommand": ["--version"],
+    "versionPattern": "git version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "git", "arguments": ["--version"], "versionPattern": "git version\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "registry", "pathCandidates": ["Git"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-git", "label": "winget · Git", "packageManager": "winget", "packageId": "Git.Git", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-git", "label": "Chocolatey · git", "packageManager": "choco", "packageId": "git", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-git", "label": "Scoop · git", "packageManager": "scoop", "packageId": "git" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Git releases", "url": "https://git-scm.com/download/win" }
+    ],
+    "tags": ["vcs", "cli"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "github_cli",
+    "name": "GitHub CLI",
+    "category": "developer_tool",
+    "description": "Official gh command-line client for GitHub repositories, issues, pull requests and Actions.",
+    "website": "https://cli.github.com",
+    "documentation": "https://cli.github.com/manual/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["gh"],
+    "versionCommand": ["--version"],
+    "versionPattern": "gh version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "gh", "arguments": ["--version"], "versionPattern": "gh version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-gh", "label": "winget · GitHub CLI", "packageManager": "winget", "packageId": "GitHub.cli", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-gh", "label": "Chocolatey · gh", "packageManager": "choco", "packageId": "gh", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-gh", "label": "Scoop · gh", "packageManager": "scoop", "packageId": "gh" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "GitHub CLI releases", "url": "https://github.com/cli/cli/releases" }
+    ],
+    "tags": ["github", "cli", "vcs"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "vscode",
+    "name": "Visual Studio Code",
+    "category": "developer_tool",
+    "description": "Extensible source-code editor with integrated terminal, debugging and a large extension marketplace.",
+    "website": "https://code.visualstudio.com",
+    "documentation": "https://code.visualstudio.com/docs",
+    "license": "MIT (source) / Proprietary binary",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["code", "code-insiders"],
+    "versionCommand": ["--version"],
+    "versionPattern": "^(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "code", "arguments": ["--version"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "registry", "pathCandidates": ["Microsoft Visual Studio Code"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-vscode", "label": "winget · Visual Studio Code", "packageManager": "winget", "packageId": "Microsoft.VisualStudioCode", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-vscode", "label": "Chocolatey · vscode", "packageManager": "choco", "packageId": "vscode", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-vscode", "label": "Scoop · vscode", "packageManager": "scoop", "packageId": "vscode" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "VS Code downloads", "url": "https://code.visualstudio.com/Download" }
+    ],
+    "tags": ["editor", "ide"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "visual_studio",
+    "name": "Visual Studio",
+    "category": "developer_tool",
+    "description": "Microsoft's full IDE for .NET, C++ and Windows development (including the MSVC toolchain).",
+    "website": "https://visualstudio.microsoft.com",
+    "documentation": "https://learn.microsoft.com/visualstudio/",
+    "platforms": { "windows": true, "architectures": ["x64", "arm64"] },
+    "executables": ["devenv"],
+    "versionCommand": ["/?"],
+    "detection": [
+      { "kind": "probe", "executable": "devenv", "arguments": ["/?"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "registry", "pathCandidates": ["Visual Studio"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-vs2022-community", "label": "winget · VS 2022 Community", "packageManager": "winget", "packageId": "Microsoft.VisualStudio.2022.Community", "requiresElevation": true },
+      { "kind": "winget", "id": "winget-vs2022-buildtools", "label": "winget · VS 2022 Build Tools", "packageManager": "winget", "packageId": "Microsoft.VisualStudio.2022.BuildTools", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "update"],
+    "resources": [
+      { "label": "Visual Studio downloads", "url": "https://visualstudio.microsoft.com/downloads/" }
+    ],
+    "notes": "Workload selection happens inside the Microsoft installer. DevPilot detects existing installations through the Visual Studio Setup registry keys and reports the version.",
+    "tags": ["ide", "microsoft", "dotnet", "cplusplus"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "android_studio",
+    "name": "Android Studio",
+    "category": "developer_tool",
+    "description": "Official Android IDE with the Android SDK manager and emulator.",
+    "website": "https://developer.android.com/studio",
+    "documentation": "https://developer.android.com/studio/intro",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["studio64", "studio"],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["Android Studio"] },
+      { "kind": "path_lookup", "executable": "studio64.exe", "pathCandidates": ["{ProgramFiles}\\Android\\Android Studio\\bin"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-android-studio-tool", "label": "winget · Android Studio", "packageManager": "winget", "packageId": "Google.AndroidStudio", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-android-studio", "label": "Chocolatey · androidstudio", "packageManager": "choco", "packageId": "androidstudio", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "update"],
+    "resources": [
+      { "label": "Android Studio releases", "url": "https://developer.android.com/studio/releases" }
+    ],
+    "tags": ["ide", "android", "mobile"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "intellij_idea",
+    "name": "IntelliJ IDEA",
+    "category": "developer_tool",
+    "description": "JetBrains JVM IDE (Community and Ultimate editions).",
+    "website": "https://www.jetbrains.com/idea/",
+    "documentation": "https://www.jetbrains.com/help/idea/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["idea64", "idea"],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["IntelliJ IDEA"] },
+      { "kind": "path_lookup", "executable": "idea64.exe", "pathCandidates": ["{LOCALAPPDATA}\\Programs\\IntelliJ IDEA*\\bin", "{LOCALAPPDATA}\\JetBrains\\Toolbox\\apps\\IDEA*\\ch-0"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-intellij-community", "label": "winget · IntelliJ IDEA Community", "packageManager": "winget", "packageId": "JetBrains.IntelliJIDEA.Community", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-intellijidea", "label": "Chocolatey · intellijidea-community", "packageManager": "choco", "packageId": "intellijidea-community", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update"],
+    "resources": [
+      { "label": "IntelliJ IDEA downloads", "url": "https://www.jetbrains.com/idea/download/" }
+    ],
+    "tags": ["ide", "java", "jvm"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "webstorm",
+    "name": "WebStorm",
+    "category": "developer_tool",
+    "description": "JetBrains JavaScript and TypeScript IDE.",
+    "website": "https://www.jetbrains.com/webstorm/",
+    "documentation": "https://www.jetbrains.com/help/webstorm/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["webstorm64", "webstorm"],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["WebStorm"] },
+      { "kind": "path_lookup", "executable": "webstorm64.exe", "pathCandidates": ["{LOCALAPPDATA}\\Programs\\WebStorm*\\bin", "{LOCALAPPDATA}\\JetBrains\\Toolbox\\apps\\WebStorm*\\ch-0"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-webstorm", "label": "winget · WebStorm", "packageManager": "winget", "packageId": "JetBrains.WebStorm", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-webstorm", "label": "Chocolatey · webstorm", "packageManager": "choco", "packageId": "webstorm", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update"],
+    "resources": [
+      { "label": "WebStorm downloads", "url": "https://www.jetbrains.com/webstorm/download/" }
+    ],
+    "tags": ["ide", "javascript", "typescript"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "phpstorm",
+    "name": "PhpStorm",
+    "category": "developer_tool",
+    "description": "JetBrains PHP IDE with deep framework support.",
+    "website": "https://www.jetbrains.com/phpstorm/",
+    "documentation": "https://www.jetbrains.com/help/phpstorm/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["phpstorm64", "phpstorm"],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["PhpStorm"] },
+      { "kind": "path_lookup", "executable": "phpstorm64.exe", "pathCandidates": ["{LOCALAPPDATA}\\Programs\\PhpStorm*\\bin", "{LOCALAPPDATA}\\JetBrains\\Toolbox\\apps\\PhpStorm*\\ch-0"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-phpstorm", "label": "winget · PhpStorm", "packageManager": "winget", "packageId": "JetBrains.PhpStorm", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-phpstorm", "label": "Chocolatey · phpstorm", "packageManager": "choco", "packageId": "phpstorm", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update"],
+    "resources": [
+      { "label": "PhpStorm downloads", "url": "https://www.jetbrains.com/phpstorm/download/" }
+    ],
+    "tags": ["ide", "php"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "pycharm",
+    "name": "PyCharm",
+    "category": "developer_tool",
+    "description": "JetBrains Python IDE (Community and Professional editions).",
+    "website": "https://www.jetbrains.com/pycharm/",
+    "documentation": "https://www.jetbrains.com/help/pycharm/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["pycharm64", "pycharm"],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["PyCharm"] },
+      { "kind": "path_lookup", "executable": "pycharm64.exe", "pathCandidates": ["{LOCALAPPDATA}\\Programs\\PyCharm*\\bin", "{LOCALAPPDATA}\\JetBrains\\Toolbox\\apps\\PyCharm*\\ch-0"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-pycharm-community", "label": "winget · PyCharm Community", "packageManager": "winget", "packageId": "JetBrains.PyCharm.Community", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-pycharm", "label": "Chocolatey · pycharm-community", "packageManager": "choco", "packageId": "pycharm-community", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update"],
+    "resources": [
+      { "label": "PyCharm downloads", "url": "https://www.jetbrains.com/pycharm/download/" }
+    ],
+    "tags": ["ide", "python"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "postman",
+    "name": "Postman",
+    "category": "developer_tool",
+    "description": "API client for building, testing and documenting HTTP APIs.",
+    "website": "https://www.postman.com",
+    "documentation": "https://learning.postman.com/docs/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["postman"],
+    "detection": [
+      { "kind": "registry", "pathCandidates": ["Postman"] },
+      { "kind": "path_lookup", "executable": "Postman.exe", "pathCandidates": ["{LOCALAPPDATA}\\Postman"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-postman", "label": "winget · Postman", "packageManager": "winget", "packageId": "Postman.Postman", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-postman", "label": "Chocolatey · postman", "packageManager": "choco", "packageId": "postman", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update"],
+    "resources": [
+      { "label": "Postman downloads", "url": "https://www.postman.com/downloads/" }
+    ],
+    "tags": ["api", "testing", "http"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "docker_desktop",
+    "name": "Docker Desktop",
+    "category": "developer_tool",
+    "description": "Container runtime and desktop UI for Windows (WSL 2 backend).",
+    "website": "https://www.docker.com/products/docker-desktop/",
+    "documentation": "https://docs.docker.com/desktop/",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["docker", "docker-compose"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Docker version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "docker", "arguments": ["--version"], "versionPattern": "version\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "registry", "pathCandidates": ["Docker Desktop"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-docker-desktop", "label": "winget · Docker Desktop", "packageManager": "winget", "packageId": "Docker.DockerDesktop", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-docker-desktop", "label": "Chocolatey · docker-desktop", "packageManager": "choco", "packageId": "docker-desktop", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "update", "verify"],
+    "resources": [
+      { "label": "Docker Desktop download", "url": "https://www.docker.com/products/docker-desktop/" },
+      { "label": "WSL 2 requirements", "url": "https://learn.microsoft.com/windows/wsl/install" }
+    ],
+    "notes": "Docker Desktop is optional for DevPilot itself and requires WSL 2 or Hyper-V. Licensing for commercial use is the user's responsibility.",
+    "tags": ["containers", "devops"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "cmake",
+    "name": "CMake",
+    "category": "developer_tool",
+    "description": "Cross-platform build system generator used by C/C++, Flutter desktop and many native projects.",
+    "website": "https://cmake.org",
+    "documentation": "https://cmake.org/documentation/",
+    "license": "BSD-3-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["cmake", "ctest"],
+    "versionCommand": ["--version"],
+    "versionPattern": "cmake version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "cmake", "arguments": ["--version"], "versionPattern": "cmake version\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-cmake", "label": "winget · CMake", "packageManager": "winget", "packageId": "Kitware.CMake", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-cmake", "label": "Chocolatey · cmake", "packageManager": "choco", "packageId": "cmake", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-cmake", "label": "Scoop · cmake", "packageManager": "scoop", "packageId": "cmake" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "CMake downloads", "url": "https://cmake.org/download/" }
+    ],
+    "tags": ["build", "native", "flutter"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "ninja",
+    "name": "Ninja",
+    "category": "developer_tool",
+    "description": "Small, fast build system used as the CMake generator for Flutter and native builds.",
+    "website": "https://ninja-build.org",
+    "documentation": "https://ninja-build.org/manual.html",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["ninja"],
+    "versionCommand": ["--version"],
+    "versionPattern": "^(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "ninja", "arguments": ["--version"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-ninja", "label": "winget · Ninja", "packageManager": "winget", "packageId": "Ninja-build.Ninja", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-ninja", "label": "Chocolatey · ninja", "packageManager": "choco", "packageId": "ninja", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-ninja", "label": "Scoop · ninja", "packageManager": "scoop", "packageId": "ninja" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Ninja releases", "url": "https://github.com/ninja-build/ninja/releases" }
+    ],
+    "tags": ["build", "native", "flutter"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "make",
+    "name": "Make",
+    "category": "developer_tool",
+    "description": "GNU Make build automation, typically used through MSYS2 or the Git Bash environment on Windows.",
+    "website": "https://www.gnu.org/software/make/",
+    "documentation": "https://www.gnu.org/software/make/manual/make.html",
+    "license": "GPL-3.0-or-later",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["make", "mingw32-make", "gmake"],
+    "versionCommand": ["--version"],
+    "versionPattern": "GNU Make\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
+    "detection": [
+      { "kind": "probe", "executable": "make", "arguments": ["--version"], "versionPattern": "GNU Make\\s+(\\d+\\.\\d+(?:\\.\\d+)?)" },
+      { "kind": "probe", "executable": "mingw32-make", "arguments": ["--version"], "versionPattern": "GNU Make\\s+(\\d+\\.\\d+(?:\\.\\d+)?)" }
+    ],
+    "providers": [
+      { "kind": "chocolatey", "id": "choco-make", "label": "Chocolatey · make", "packageManager": "choco", "packageId": "make", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-make", "label": "Scoop · make", "packageManager": "scoop", "packageId": "make" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "GNU Make on Windows", "url": "https://www.gnu.org/software/make/" }
+    ],
+    "tags": ["build", "native"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "windows_terminal",
+    "name": "Windows Terminal",
+    "category": "developer_tool",
+    "description": "Modern tabbed terminal host for PowerShell, cmd, WSL and Git Bash.",
+    "website": "https://aka.ms/terminal",
+    "documentation": "https://learn.microsoft.com/windows/terminal/",
+    "platforms": { "windows": true, "architectures": ["x64", "arm64"] },
+    "executables": ["wt"],
+    "versionCommand": ["--version"],
+    "detection": [
+      { "kind": "probe", "executable": "wt", "arguments": ["--version"], "versionPattern": "^(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-windows-terminal", "label": "winget · Windows Terminal", "packageManager": "winget", "packageId": "Microsoft.WindowsTerminal", "requiresElevation": false }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update"],
+    "resources": [
+      { "label": "Windows Terminal docs", "url": "https://learn.microsoft.com/windows/terminal/" }
+    ],
+    "tags": ["terminal", "windows", "cli"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "nvm_windows",
+    "name": "nvm-windows",
+    "category": "developer_tool",
+    "description": "Node.js version manager for Windows (installs and switches Node.js versions).",
+    "website": "https://github.com/coreybutler/nvm-windows",
+    "documentation": "https://github.com/coreybutler/nvm-windows#usage",
+    "license": "MIT",
+    "platforms": { "windows": true, "architectures": ["x64"] },
+    "executables": ["nvm"],
+    "versionCommand": ["version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "nvm", "arguments": ["version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-nvm", "label": "winget · nvm-windows", "packageManager": "winget", "packageId": "CoreyButler.NVMforWindows", "requiresElevation": true },
+      { "kind": "chocolatey", "id": "choco-nvm", "label": "Chocolatey · nvm", "packageManager": "choco", "packageId": "nvm", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "nvm-windows releases", "url": "https://github.com/coreybutler/nvm-windows/releases" }
+    ],
+    "notes": "When nvm-windows is installed DevPilot reports it and defers Node.js switching to nvm to avoid two competing sam.exe shims.",
+    "tags": ["node", "version-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "fvm",
+    "name": "Flutter Version Management (FVM)",
+    "category": "developer_tool",
+    "description": "Per-project Flutter SDK version manager.",
+    "website": "https://fvm.app",
+    "documentation": "https://fvm.app/documentation/getting-started",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["fvm"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "fvm", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "chocolatey", "id": "choco-fvm", "label": "Chocolatey · fvm", "packageManager": "choco", "packageId": "fvm", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "FVM install", "url": "https://fvm.app/documentation/getting-started/installation" }
+    ],
+    "notes": "FVM installs itself through Dart (`dart pub global activate fvm`). DevPilot shows that command and verifies the result.",
+    "tags": ["flutter", "version-manager", "dart"]
+  }
+]

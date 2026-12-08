@@ -1,0 +1,393 @@
+[
+  {
+    "manifestVersion": 1,
+    "id": "winget",
+    "name": "Windows Package Manager (winget)",
+    "category": "package_manager",
+    "description": "Microsoft's official command-line package manager with access to the community winget repository.",
+    "website": "https://learn.microsoft.com/windows/package-manager/",
+    "documentation": "https://learn.microsoft.com/windows/package-manager/winget/",
+    "license": "MIT",
+    "platforms": { "windows": true, "architectures": ["x64", "arm64"] },
+    "executables": ["winget"],
+    "versionCommand": ["--version"],
+    "versionPattern": "v?(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "winget", "arguments": ["--version"], "versionPattern": "v?(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-self", "label": "winget · App Installer", "packageManager": "winget", "packageId": "Microsoft.AppInstaller", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "update", "verify"],
+    "resources": [
+      { "label": "winget documentation", "url": "https://learn.microsoft.com/windows/package-manager/winget/" }
+    ],
+    "notes": "winget is a Windows built-in surface. DevPilot does not perform silent installs: package installations show progress, logs and a final verification.",
+    "tags": ["windows", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "chocolatey",
+    "name": "Chocolatey",
+    "category": "package_manager",
+    "description": "Community package manager for Windows with a large catalogue of developer packages.",
+    "website": "https://chocolatey.org",
+    "documentation": "https://docs.chocolatey.org",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "architectures": ["x64"] },
+    "executables": ["choco"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "choco", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-chocolatey", "label": "winget · Chocolatey", "packageManager": "winget", "packageId": "Chocolatey.Chocolatey", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "update", "verify"],
+    "resources": [
+      { "label": "Chocolatey install docs", "url": "https://docs.chocolatey.org/en-us/choco/setup" }
+    ],
+    "notes": "Most Chocolatey packages require an elevated shell. DevPilot requests elevation through the OS prompt before running them.",
+    "tags": ["windows", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "scoop",
+    "name": "Scoop",
+    "category": "package_manager",
+    "description": "Per-user package manager that installs to ~/scoop without administrator rights.",
+    "website": "https://scoop.sh",
+    "documentation": "https://github.com/ScoopInstaller/Scoop/wiki",
+    "license": "Unlicense",
+    "platforms": { "windows": true, "architectures": ["x64"] },
+    "executables": ["scoop"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "scoop", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "path_lookup", "executable": "scoop", "pathCandidates": ["{USERPROFILE}\\scoop\\shims"] }
+    ],
+    "providers": [],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": "Scoop website", "url": "https://scoop.sh" },
+      { "label": "Scoop wiki", "url": "https://github.com/ScoopInstaller/Scoop/wiki" }
+    ],
+    "notes": "Scoop is bootstrapped with a vendor PowerShell script that DevPilot displays but does not execute automatically. After bootstrapping, DevPilot detects and uses it.",
+    "tags": ["windows", "package-manager", "per-user"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "npm",
+    "name": "npm",
+    "category": "package_manager",
+    "description": "Node.js package manager bundled with the Node.js runtime.",
+    "website": "https://www.npmjs.com",
+    "documentation": "https://docs.npmjs.com",
+    "license": "Artistic-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["npm"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "npm", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-npm-bootstrap", "label": "winget · Node.js LTS (provides npm)", "packageManager": "winget", "packageId": "OpenJS.NodeJS.LTS", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "verify"],
+    "resources": [
+      { "label": "npm documentation", "url": "https://docs.npmjs.com/cli/v10/commands/npm" }
+    ],
+    "notes": "npm is delivered with Node.js. DevPilot can run read-only operations (version, outdated) and guided global installs with progress and logs.",
+    "tags": ["node", "package-manager", "javascript"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "pnpm",
+    "name": "pnpm",
+    "category": "package_manager",
+    "description": "Fast, disk-efficient package manager for Node.js with strict dependency isolation.",
+    "website": "https://pnpm.io",
+    "documentation": "https://pnpm.io/motivation",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["pnpm"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "pnpm", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-pnpm", "label": "winget · pnpm", "packageManager": "winget", "packageId": "pnpm.pnpm", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-pnpm", "label": "Chocolatey · pnpm", "packageManager": "choco", "packageId": "pnpm", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "pnpm installation", "url": "https://pnpm.io/installation" }
+    ],
+    "tags": ["node", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "yarn",
+    "name": "Yarn",
+    "category": "package_manager",
+    "description": "Node.js package manager with lockfile-first installs (Yarn Berry / classic).",
+    "website": "https://yarnpkg.com",
+    "documentation": "https://yarnpkg.com/getting-started",
+    "license": "BSD-2-Clause",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["yarn"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "yarn", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-yarn", "label": "winget · Yarn", "packageManager": "winget", "packageId": "Yarn.Yarn", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-yarn", "label": "Chocolatey · yarn", "packageManager": "choco", "packageId": "yarn", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Yarn install", "url": "https://yarnpkg.com/getting-started/install" }
+    ],
+    "tags": ["node", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "pip",
+    "name": "pip",
+    "category": "package_manager",
+    "description": "The Python package installer, bundled with CPython and managed by ensurepip/pip itself.",
+    "website": "https://pip.pypa.io",
+    "documentation": "https://pip.pypa.io/en/stable/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["pip", "pip3"],
+    "versionCommand": ["--version"],
+    "versionPattern": "pip\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
+    "detection": [
+      { "kind": "probe", "executable": "pip", "arguments": ["--version"], "versionPattern": "pip\\s+(\\d+\\.\\d+(?:\\.\\d+)?)" },
+      { "kind": "probe", "executable": "pip3", "arguments": ["--version"], "versionPattern": "pip\\s+(\\d+\\.\\d+(?:\\.\\d+)?)" }
+    ],
+    "providers": [],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": "pip installation", "url": "https://pip.pypa.io/en/stable/installation/" }
+    ],
+    "notes": "pip upgrades itself with `python -m pip install --upgrade pip`. DevPilot shows the exact command and tracks the resulting version; it does not modify the base interpreter.",
+    "tags": ["python", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "uv",
+    "name": "uv",
+    "category": "package_manager",
+    "description": "Very fast Python package and project manager written in Rust (pip and virtualenv compatible).",
+    "website": "https://docs.astral.sh/uv/",
+    "documentation": "https://docs.astral.sh/uv/getting-started/",
+    "license": "MIT OR Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["uv"],
+    "versionCommand": ["--version"],
+    "versionPattern": "uv\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "uv", "arguments": ["--version"], "versionPattern": "uv\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-uv", "label": "winget · uv", "packageManager": "winget", "packageId": "astral-sh.uv", "requiresElevation": false },
+      { "kind": "scoop", "id": "scoop-uv", "label": "Scoop · uv", "packageManager": "scoop", "packageId": "uv" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "uv installation", "url": "https://docs.astral.sh/uv/getting-started/installation/" }
+    ],
+    "tags": ["python", "package-manager", "fast"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "poetry",
+    "name": "Poetry",
+    "category": "package_manager",
+    "description": "Python dependency management and packaging tool driven by pyproject.toml.",
+    "website": "https://python-poetry.org",
+    "documentation": "https://python-poetry.org/docs/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["poetry"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Poetry(?: \\(version\\))?\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "poetry", "arguments": ["--version"], "versionPattern": "Poetry(?: \\(version\\))?\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-poetry", "label": "winget · Poetry", "packageManager": "winget", "packageId": "Python.Poetry", "requiresElevation": false },
+      { "kind": "scoop", "id": "scoop-poetry", "label": "Scoop · poetry", "packageManager": "scoop", "packageId": "poetry" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Poetry installation", "url": "https://python-poetry.org/docs/#installation" }
+    ],
+    "tags": ["python", "package-manager", "packaging"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "composer",
+    "name": "Composer",
+    "category": "package_manager",
+    "description": "Dependency manager for PHP, used by Laravel and Symfony projects.",
+    "website": "https://getcomposer.org",
+    "documentation": "https://getcomposer.org/doc/",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["composer"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Composer version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "composer", "arguments": ["--version"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "path_lookup", "executable": "composer", "pathCandidates": ["{APPDATA}\\Composer\\vendor\\bin"] }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-composer", "label": "winget · Composer", "packageManager": "winget", "packageId": "Composer.Composer", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-composer", "label": "Chocolatey · composer", "packageManager": "choco", "packageId": "composer", "requiresElevation": true }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Composer download", "url": "https://getcomposer.org/download/" }
+    ],
+    "notes": "Composer requires PHP on PATH. DevPilot shows a missing-dependency finding instead of installing PHP implicitly.",
+    "tags": ["php", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "cargo",
+    "name": "Cargo",
+    "category": "package_manager",
+    "description": "Rust's package manager and build system, installed with the Rust toolchain.",
+    "website": "https://doc.rust-lang.org/cargo/",
+    "documentation": "https://doc.rust-lang.org/cargo/guide/",
+    "license": "MIT OR Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["cargo"],
+    "versionCommand": ["--version"],
+    "versionPattern": "cargo\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "cargo", "arguments": ["--version"], "versionPattern": "cargo\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-rustup-cargo", "label": "winget · rustup (provides Cargo)", "packageManager": "winget", "packageId": "Rustlang.Rustup", "requiresElevation": false }
+    ],
+    "capabilities": ["detect", "install", "verify"],
+    "resources": [
+      { "label": "Cargo book", "url": "https://doc.rust-lang.org/cargo/" }
+    ],
+    "tags": ["rust", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "nuget",
+    "name": "NuGet",
+    "category": "package_manager",
+    "description": ".NET package manager, distributed with the .NET SDK and Visual Studio.",
+    "website": "https://www.nuget.org",
+    "documentation": "https://learn.microsoft.com/nuget/",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64", "arm64"] },
+    "executables": ["nuget", "dotnet"],
+    "versionCommand": ["--version"],
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "nuget", "arguments": ["help"], "versionPattern": "NuGet Version:\\s*(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "dotnet", "arguments": ["nuget", "locals", "all", "--list"], "versionPattern": "(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": "NuGet CLI reference", "url": "https://learn.microsoft.com/nuget/reference/nuget-exe-cli-reference" }
+    ],
+    "notes": "NuGet is part of the .NET SDK. DevPilot detects the CLI and reports the SDK-provided version.",
+    "tags": ["dotnet", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "maven",
+    "name": "Apache Maven",
+    "category": "package_manager",
+    "description": "Java project build and dependency management tool driven by pom.xml.",
+    "website": "https://maven.apache.org",
+    "documentation": "https://maven.apache.org/guides/",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["mvn"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Apache Maven\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "mvn", "arguments": ["--version"], "versionPattern": "Apache Maven\\s+(\\d+\\.\\d+\\.\\d+)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-maven", "label": "winget · Maven", "packageManager": "winget", "packageId": "Apache.Maven", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-maven", "label": "Chocolatey · maven", "packageManager": "choco", "packageId": "maven", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-maven", "label": "Scoop · maven", "packageManager": "scoop", "packageId": "maven" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Maven install guide", "url": "https://maven.apache.org/install.html" }
+    ],
+    "tags": ["java", "build", "package-manager"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "gradle",
+    "name": "Gradle",
+    "category": "package_manager",
+    "description": "Build automation tool for JVM, Android and native projects. Wrapper-first workflows are supported.",
+    "website": "https://gradle.org",
+    "documentation": "https://docs.gradle.org/current/userguide/userguide.html",
+    "license": "Apache-2.0",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["gradle"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Gradle\\s+(\\d+\\.\\d+(?:\\.\\d+)?)",
+    "detection": [
+      { "kind": "probe", "executable": "gradle", "arguments": ["--version"], "versionPattern": "Gradle\\s+(\\d+\\.\\d+(?:\\.\\d+)?)" }
+    ],
+    "providers": [
+      { "kind": "winget", "id": "winget-gradle", "label": "winget · Gradle", "packageManager": "winget", "packageId": "Gradle.Gradle", "requiresElevation": false },
+      { "kind": "chocolatey", "id": "choco-gradle", "label": "Chocolatey · gradle", "packageManager": "choco", "packageId": "gradle", "requiresElevation": true },
+      { "kind": "scoop", "id": "scoop-gradle", "label": "Scoop · gradle", "packageManager": "scoop", "packageId": "gradle" }
+    ],
+    "capabilities": ["detect", "install", "uninstall", "update", "verify"],
+    "resources": [
+      { "label": "Gradle releases", "url": "https://gradle.org/releases/" }
+    ],
+    "notes": "Project builds normally use the Gradle wrapper. DevPilot reports the wrapper version per project in Diagnostics when it differs from the installed Gradle.",
+    "tags": ["java", "android", "build"]
+  },
+  {
+    "manifestVersion": 1,
+    "id": "bundler",
+    "name": "Bundler",
+    "category": "package_manager",
+    "description": "Ruby dependency manager that installs gems from a Gemfile.",
+    "website": "https://bundler.io",
+    "documentation": "https://bundler.io/docs.html",
+    "license": "MIT",
+    "platforms": { "windows": true, "linux": true, "macos": true, "architectures": ["x64"] },
+    "executables": ["bundle", "bundler"],
+    "versionCommand": ["--version"],
+    "versionPattern": "Bundler version\\s+(\\d+\\.\\d+\\.\\d+)",
+    "detection": [
+      { "kind": "probe", "executable": "bundle", "arguments": ["--version"], "versionPattern": "Bundler version\\s+(\\d+\\.\\d+\\.\\d+)" },
+      { "kind": "probe", "executable": "gem", "arguments": ["list", "bundler"], "versionPattern": "bundler\\s+\\(([\\d.]+)\\)" }
+    ],
+    "providers": [],
+    "capabilities": ["detect", "verify"],
+    "resources": [
+      { "label": "Bundler documentation", "url": "https://bundler.io/docs.html" }
+    ],
+    "notes": "Bundler ships with RubyGems. DevPilot detects it through Ruby on PATH.",
+    "tags": ["ruby", "package-manager"]
+  }
+]

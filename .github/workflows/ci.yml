@@ -1,0 +1,213 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# No concurrency group: a queued or cancelled run must never silently swallow
+# the next push. CI here is short enough that parallel runs are harmless.
+env:
+  # Pinned so local builds, CI and releases agree on the toolchain.
+  # `3.24.5` resolves to Flutter commit dec2ee5c1f98f8e84a7d5380c05eb8a3d0a81668.
+  FLUTTER_VERSION: '3.24.5'
+
+jobs:
+  analyze-and-test:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Report toolchain versions
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if ! flutter pub get > pub-get.log 2>&1; then
+            cat pub-get.log
+            echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
+            exit 1
+          fi
+
+      # Advisory until the tree has been formatted once by a machine with the
+      # SDK installed. It reports drift without blocking a correctness fix.
+      - name: Check formatting (advisory)
+        continue-on-error: true
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      # Errors and warnings are fatal. The tree was written before any SDK was
+      # available, so lint infos (mostly directive ordering) are reported by a
+      # separate advisory step instead of blocking correctness fixes.
+      - name: Static analysis
+        shell: bash
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos --fatal-warnings > analyze.log 2>&1
+          status=$?
+          touch analyze.log
+          cat analyze.log || true
+          echo "analyze exit status: $status"
+          if [ "$status" -ne 0 ]; then
+            grep -o 'error • .*' analyze.log 2>/dev/null | head -12 | while IFS= read -r line; do
+              echo "::error title=analyze::${line}"
+            done
+            grep -o 'warning • .*' analyze.log 2>/dev/null | head -25 | while IFS= read -r line; do
+              echo "::error title=warning::${line}"
+            done
+            errors=$(grep -c 'error •' analyze.log 2>/dev/null || echo 0)
+            warnings=$(grep -c 'warning •' analyze.log 2>/dev/null || echo 0)
+            infos=$(grep -c 'info •' analyze.log 2>/dev/null || echo 0)
+            tail_text=$(tail -c 500 analyze.log | tr '\n' ' ')
+            echo "::error title=analyze summary::status=$status errors=$errors warnings=$warnings infos=$infos :: $tail_text"
+            exit 1
+          fi
+          echo "::notice title=analyze::clean (no errors or warnings)"
+
+      - name: Report lint infos (advisory)
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          for rule in directives_ordering prefer_const_constructors prefer_single_quotes use_super_parameters unawaited_futures sort_child_properties_last prefer_final_locals always_declare_return_types prefer_const_declarations; do
+            count=$(grep -c "$rule" analyze.log 2>/dev/null || true)
+            [ "$count" != "0" ] && echo "::notice title=lint::$rule — $count occurrence(s)"
+          done
+
+      - name: Validate bundled manifests
+        run: python3 scripts/validate_manifests.py
+
+      - name: Run tests
+        shell: bash
+        run: |
+          set +e
+          flutter test --reporter expanded > tests.log 2>&1
+          status=$?
+          touch tests.log
+          tail -40 tests.log
+          if [ "$status" -ne 0 ]; then
+            # One annotation per failing test so the details survive.
+            grep -E '\[E\]$' tests.log | sed -E 's#^\([0-9:]+\) \+[0-9]+ -[0-9]+: ##' | head -25 | while IFS= read -r line; do
+              echo "::error title=failing test::${line}"
+            done
+            # Details of each failure: lines that begin with two spaces are the
+            # matcher's explanation in the expanded reporter.
+            grep -E '^ {2}[A-Z]' tests.log | head -40 | while IFS= read -r msg; do
+              echo "::error title=assertion::${msg}"
+            done
+            grep -E 'Missing|No such file|FileSystemException|does not exist|unreadable document|type .* is not a subtype|Null check operator' tests.log | head -12 | while IFS= read -r msg; do
+              echo "::error title=cause::${msg}"
+            done
+            echo "::error title=test summary::$(grep -c '\[E\]' tests.log) failing; $(tail -3 tests.log | tr '\n' ' ')"
+            exit 1
+          fi
+
+      - name: Upload test failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-diagnostics
+          path: |
+            **/failures/**
+            *.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build-windows:
+    name: Build Windows x64 (compile check)
+    # Pinned, not windows-latest: that image now resolves to Windows Server 2025,
+    # which ships only Visual Studio 2026 (major 18). Flutter 3.24.5 maps major 17
+    # to the "Visual Studio 17 2022" CMake generator and everything else to
+    # "Visual Studio 16 2019", so an image with no VS 17 makes configure fail with
+    # a generator error that names neither the image nor the installed version.
+    # windows-2022 carries VS 17. Flutter only learned to detect VS 18 in 3.39.
+    runs-on: windows-2022
+    needs: analyze-and-test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if ! flutter pub get > pub-get.log 2>&1; then
+            cat pub-get.log
+            echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
+            exit 1
+          fi
+
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+
+      - name: Locate Visual Studio
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path $vswhere)) {
+            Write-Error "vswhere not found; the runner has no Visual Studio installer"
+            exit 1
+          }
+          $path = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+            -property installationPath
+          $version = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+            -property installationVersion
+          if (-not $path) {
+            Write-Error "No Visual Studio with the C++ x64 toolchain was found"
+            exit 1
+          }
+          Write-Host "Visual Studio $version at $path"
+          # Flutter derives the CMake generator from the major version: 17 means
+          # VS 2022. Anything else falls back to the VS 2019 generator.
+          if ($version -notmatch '^17\.') {
+            Write-Error "Flutter 3.24.5 needs Visual Studio 17 (2022); found $version"
+            exit 1
+          }
+
+      - name: Build release
+        shell: bash
+        run: |
+          set +e
+          # Report the toolchain so a configure failure names the versions.
+          cmake --version | head -1
+          where.exe cmake 2>/dev/null || true
+          flutter build windows --release > build.log 2>&1
+          status=$?
+          tail -40 build.log
+          if [ "$status" -ne 0 ]; then
+            # Windows jobs run bash here so the same annotation technique works:
+            # the log itself is only downloadable from GitHub's storage.
+            grep -E '^Error|error [A-Z]+[0-9]+|CMake Error|LINK :|fatal error|MSB[0-9]+' build.log \
+              | head -15 | while IFS= read -r line; do
+                echo "::error title=build::${line}"
+              done
+            echo "::error title=build summary::$(tail -c 600 build.log | tr '\n' ' ')"
+            exit 1
+          fi
+
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpilot-windows-x64-portable
+          path: build/windows/x64/runner/Release/
+          if-no-files-found: error
+          retention-days: 14

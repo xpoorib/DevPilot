@@ -8,7 +8,29 @@ All notable changes are documented here. The format follows
 
 ### Added
 
-- Nothing yet. Candidates are tracked in [docs/ROADMAP.md](docs/ROADMAP.md).
+- Vendored the SQLite 3.54.1 amalgamation under `third_party/sqlite3/` and pointed
+  `windows/CMakeLists.txt` at it through `FETCHCONTENT_SOURCE_DIR_SQLITE3`. See
+  "Fixed" below for why. Candidates for future work are tracked in
+  [docs/ROADMAP.md](docs/ROADMAP.md).
+
+### Fixed
+
+- **`flutter build windows` no longer downloads SQLite from `sqlite.org`.**
+  `sqlite3_flutter_libs` fetches its amalgamation with `FetchContent` at CMake
+  configure time, so a build on a network that resets the TLS handshake failed
+  with `SSL connect error` and `MSB8066` — an error naming a download step and
+  nothing about the application. The source is now committed, so the build has
+  no network dependency at all. Provenance and checksums are recorded in
+  [`third_party/sqlite3/README.md`](third_party/sqlite3/README.md).
+- **Migrations are now atomic.** `migrations.dart` documented that each migration
+  runs inside a transaction, but nothing opened one: every statement, the
+  `schema_migrations` row and the `user_version` bump were separate implicit
+  transactions. A failure part-way through left a schema ahead of its recorded
+  version, and the next launch then failed on statements the half-applied
+  migration had already executed. Each migration is now wrapped in the existing
+  `transaction()` helper, so it commits entirely or not at all.
+- The `schema_migrations` insert binds its timestamp as a parameter instead of
+  interpolating it into the SQL string.
 
 ## [0.1.0] — initial development line
 

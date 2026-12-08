@@ -198,6 +198,7 @@ class MigrationRunner {
   MigrationRunner({
     required this.currentVersion,
     required this.execute,
+    required this.transaction,
     required this.migrations,
   });
 
@@ -205,13 +206,27 @@ class MigrationRunner {
   final int Function() currentVersion;
 
   /// Executes a SQL statement (DDL cannot be parameterised in SQLite).
-  final void Function(String sql) execute;
+  ///
+  /// Binding values still matters for the statements that *do* carry data, so
+  /// [parameters] is always forwarded. Callers pass `const []` when a statement
+  /// takes no values.
+  final void Function(String sql, List<Object?> parameters) execute;
+
+  /// Runs [body] inside a transaction, rolling back if it throws.
+  final void Function(void Function() body) transaction;
 
   final List<Migration> migrations;
 
   /// Applies all pending migrations in ascending version order.
   ///
   /// Returns the list of versions that were applied.
+  ///
+  /// Each migration is atomic: all of its statements, the `schema_migrations`
+  /// row and the `user_version` bump commit together, or none of them do. A
+  /// half-applied migration is the one failure mode this schema cannot recover
+  /// from — the next launch would see `user_version` behind a schema that
+  /// already has some of the columns, and every later migration would then fail
+  /// on `duplicate column name` with no record of what had succeeded.
   List<int> run() {
     final applied = <int>[];
     final sorted = List<Migration>.from(migrations)
@@ -232,15 +247,20 @@ class MigrationRunner {
     var version = currentVersion();
     for (final migration in sorted) {
       if (migration.version <= version) continue;
-      for (final statement in migration.statements) {
-        if (statement.trim().isEmpty) continue;
-        execute(statement);
-      }
-      execute(
-        "INSERT INTO schema_migrations (version, applied_at) "
-        "VALUES (${migration.version}, '${DateTime.now().toUtc().toIso8601String()}')",
-      );
-      execute('PRAGMA user_version = ${migration.version}');
+      transaction(() {
+        for (final statement in migration.statements) {
+          if (statement.trim().isEmpty) continue;
+          execute(statement, const <Object?>[]);
+        }
+        // Parameterised rather than interpolated: the timestamp is the only
+        // value here, and building it into the SQL is how a stray quote in a
+        // future column would turn into a syntax error.
+        execute(
+          'INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)',
+          <Object?>[migration.version, DateTime.now().toUtc().toIso8601String()],
+        );
+        execute('PRAGMA user_version = ${migration.version}', const <Object?>[]);
+      });
       version = migration.version;
       applied.add(migration.version);
     }

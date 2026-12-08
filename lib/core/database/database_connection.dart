@@ -81,9 +81,9 @@ class DevPilotDatabase {
     );
     final runner = MigrationRunner(
       currentVersion: () => _database.userVersion,
-      execute: (sql) {
+      execute: (sql, parameters) {
         try {
-          _database.execute(sql);
+          _database.execute(sql, parameters);
         } on SqliteException catch (error) {
           throw DatabaseException(
             'Migration statement failed.',
@@ -92,6 +92,9 @@ class DevPilotDatabase {
           );
         }
       },
+      // Delegates to the outer transaction helper so `BEGIN IMMEDIATE` and the
+      // rollback path stay in one place.
+      transaction: transaction,
       migrations: devPilotMigrations,
     );
     return runner.run();

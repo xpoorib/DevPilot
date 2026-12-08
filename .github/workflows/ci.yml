@@ -159,6 +159,35 @@ jobs:
       - name: Enable Windows desktop
         run: flutter config --enable-windows-desktop
 
+      # The Windows build compiles SQLite from source. Which amalgamation gets
+      # compiled is decided by the resolved sqlite3_flutter_libs version, so
+      # report it: if a build ever breaks on a sqlite.org URL, this line says
+      # which plugin release changed it. The lockfile is committed, so this
+      # should agree with it.
+      - name: Report resolved native dependencies
+        shell: bash
+        run: |
+          flutter pub deps --style=compact 2>/dev/null \
+            | grep -E '^- (sqlite3|sqlite3_flutter_libs) ' || true
+          if [ -f pubspec.lock ]; then
+            echo "pubspec.lock is committed"
+          else
+            echo "::warning title=no pubspec.lock::Dependency versions are not pinned; \
+          the resolved SQLite plugin (and the amalgamation it asks for) can change \
+          between builds."
+          fi
+
+      # Upload the lockfile the build actually used when the repository has none.
+      # Regenerating it needs a machine with the SDK, so this is how a real lock
+      # gets produced rather than hand-written.
+      - name: Upload resolved lockfile
+        if: hashFiles('pubspec.lock') == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pubspec-lock
+          path: pubspec.lock
+          if-no-files-found: ignore
+
       - name: Locate Visual Studio
         shell: pwsh
         run: |
@@ -192,6 +221,19 @@ jobs:
           where.exe cmake 2>/dev/null || true
           flutter build windows --release > build.log 2>&1
           status=$?
+
+          # A successful build does not prove the vendored SQLite was used: a
+          # runner with working egress would satisfy the plugin's FetchContent
+          # download and never touch third_party/. Assert on the log instead, so
+          # a regression back to downloading is caught here rather than by the
+          # first user behind a proxy.
+          if grep -qiE 'Downloading\.\.\.|sqlite-autoconf|FetchContent.*populate' build.log; then
+            echo "::error title=sqlite was downloaded::The build fetched SQLite instead of using third_party/sqlite3. FETCHCONTENT_SOURCE_DIR_SQLITE3 is no longer taking effect."
+            grep -iE 'Downloading|sqlite-autoconf' build.log | head -5
+            exit 1
+          fi
+          echo "::notice title=sqlite vendored::No SQLite download occurred; the amalgamation came from third_party/sqlite3."
+
           tail -40 build.log
           if [ "$status" -ne 0 ]; then
             # Windows jobs run bash here so the same annotation technique works:

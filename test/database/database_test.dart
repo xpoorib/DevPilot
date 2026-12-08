@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:devpilot/core/database/database_connection.dart';
 import 'package:devpilot/core/database/history_repository.dart';
 import 'package:devpilot/core/database/installation_repository.dart';
+import 'package:devpilot/core/database/migrations.dart';
 import 'package:devpilot/core/database/settings_repository.dart';
+import 'package:devpilot/core/exceptions/devpilot_exception.dart';
 import 'package:devpilot/core/models/installation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -188,6 +190,97 @@ void main() {
       expect(entry.kind, OperationKind.install);
       expect(entry.status, OperationStatus.succeeded);
       expect(entry.finishedAt, isNotNull);
+    });
+  });
+
+  group('migration runner', () {
+    /// Migration list runner over a stand-in connection.
+    ///
+    /// The fake `transaction` restores the recorded version on a throw, which is
+    /// what ROLLBACK does to `user_version` and the schema together; the point of
+    /// these tests is the boundary, not SQLite itself.
+    void runMigrations(
+      List<Migration> migrations, {
+      required void Function(int version) onVersion,
+      int startVersion = 0,
+    }) {
+      var version = startVersion;
+      MigrationRunner(
+        currentVersion: () => version,
+        execute: (sql, parameters) {
+          if (sql.contains('FAIL_ME')) {
+            throw const DatabaseException('statement failed');
+          }
+          if (sql.startsWith('PRAGMA user_version = ')) {
+            version = int.parse(sql.split('=').last.trim());
+          }
+        },
+        transaction: (body) {
+          final before = version;
+          try {
+            body();
+          } on Object {
+            version = before;
+            rethrow;
+          }
+        },
+        migrations: migrations,
+      ).run();
+      onVersion(version);
+    }
+
+    test('a failing statement rolls the whole migration back', () {
+      var version = 0;
+      expect(
+        () => runMigrations(
+          const <Migration>[
+            Migration(version: 1, statements: <String>['CREATE TABLE a (id TEXT)', 'FAIL_ME']),
+          ],
+          onVersion: (v) => version = v,
+        ),
+        throwsA(isA<DatabaseException>()),
+      );
+      // The version must not advance, or the next launch would treat a schema
+      // that was never created as already migrated.
+      expect(version, 0);
+    });
+
+    test('an applied migration advances user_version', () {
+      var version = 0;
+      runMigrations(
+        const <Migration>[
+          Migration(version: 1, statements: <String>['CREATE TABLE a (id TEXT)']),
+        ],
+        onVersion: (v) => version = v,
+      );
+      expect(version, 1);
+    });
+
+    test('rejects duplicate or unsorted migration versions', () {
+      expect(
+        () => runMigrations(
+          const <Migration>[
+            Migration(version: 2, statements: <String>['A']),
+            Migration(version: 2, statements: <String>['B']),
+          ],
+          onVersion: (_) {},
+        ),
+        throwsA(isA<DatabaseException>()),
+      );
+    });
+
+    test('skips migrations at or below the current version', () {
+      var version = 2;
+      runMigrations(
+        const <Migration>[
+          Migration(version: 1, statements: <String>['OLD']),
+          Migration(version: 2, statements: <String>['ALSO_OLD']),
+          Migration(version: 3, statements: <String>['NEW']),
+        ],
+        onVersion: (v) => version = v,
+        startVersion: 2,
+      );
+      expect(version, 3);
     });
   });
 

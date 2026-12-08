@@ -151,7 +151,12 @@ jobs:
           fi
 
       - name: Enable Windows desktop
-        run: flutter config --enable-windows-desktop
+        shell: pwsh
+        run: |
+          flutter config --enable-windows-desktop
+          # Flutter 3.24 defaults to the Visual Studio 2019 generator on a clean
+          # image. Pin the installed version explicitly.
+          flutter config --windows-version=2022
 
       - name: Locate Visual Studio
         shell: pwsh
@@ -168,6 +173,7 @@ jobs:
         shell: bash
         run: |
           set +e
+          cmake --version || true
           flutter build windows --release > build.log 2>&1
           status=$?
           tail -40 build.log

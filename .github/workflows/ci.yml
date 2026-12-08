@@ -128,7 +128,13 @@ jobs:
 
   build-windows:
     name: Build Windows x64 (compile check)
-    runs-on: windows-latest
+    # Pinned, not windows-latest: that image now resolves to Windows Server 2025,
+    # which ships only Visual Studio 2026 (major 18). Flutter 3.24.5 maps major 17
+    # to the "Visual Studio 17 2022" CMake generator and everything else to
+    # "Visual Studio 16 2019", so an image with no VS 17 makes configure fail with
+    # a generator error that names neither the image nor the installed version.
+    # windows-2022 carries VS 17. Flutter only learned to detect VS 18 in 3.39.
+    runs-on: windows-2022
     needs: analyze-and-test
     steps:
       - name: Checkout
@@ -151,12 +157,7 @@ jobs:
           fi
 
       - name: Enable Windows desktop
-        shell: pwsh
-        run: |
-          flutter config --enable-windows-desktop
-          # Flutter 3.24 defaults to the Visual Studio 2019 generator on a clean
-          # image. Pin the installed version explicitly.
-          flutter config --windows-version=2022
+        run: flutter config --enable-windows-desktop
 
       - name: Locate Visual Studio
         shell: pwsh
@@ -166,14 +167,29 @@ jobs:
             Write-Error "vswhere not found; the runner has no Visual Studio installer"
             exit 1
           }
-          & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+          $path = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
             -property installationPath
+          $version = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+            -property installationVersion
+          if (-not $path) {
+            Write-Error "No Visual Studio with the C++ x64 toolchain was found"
+            exit 1
+          }
+          Write-Host "Visual Studio $version at $path"
+          # Flutter derives the CMake generator from the major version: 17 means
+          # VS 2022. Anything else falls back to the VS 2019 generator.
+          if ($version -notmatch '^17\.') {
+            Write-Error "Flutter 3.24.5 needs Visual Studio 17 (2022); found $version"
+            exit 1
+          }
 
       - name: Build release
         shell: bash
         run: |
           set +e
-          cmake --version || true
+          # Report the toolchain so a configure failure names the versions.
+          cmake --version | head -1
+          where.exe cmake 2>/dev/null || true
           flutter build windows --release > build.log 2>&1
           status=$?
           tail -40 build.log

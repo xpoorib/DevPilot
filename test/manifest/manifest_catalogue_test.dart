@@ -76,14 +76,23 @@ void main() {
       expect(seen.keys, containsAll(<String>['nodejs', 'python', 'git', 'winget', 'flutter_sdk']));
     });
 
-    test('categories cover the documented module set', () {
+    test('categories cover every tool-backed module', () {
       final categories = <ToolCategory>{};
       for (final file in toolFiles) {
         for (final json in _readList(file)) {
           categories.add(schema.validateMap(json).manifest!.category);
         }
       }
-      expect(categories, containsAll(ToolCategory.values));
+      // Frameworks are catalogue entries too, but they live in
+      // frameworks.json and are not tool manifests, so `framework` is not a
+      // category any tool manifest carries.
+      expect(
+        categories,
+        containsAll(
+          ToolCategory.values.where((c) => c != ToolCategory.framework),
+        ),
+      );
+      expect(categories, isNot(contains(ToolCategory.framework)));
     });
 
     test('providers reference implemented adapter kinds only', () {

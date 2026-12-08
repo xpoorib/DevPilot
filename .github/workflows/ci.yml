@@ -11,10 +11,12 @@ on:
 # the next push. CI here is short enough that parallel runs are harmless.
 env:
   # Pinned so local builds, CI and releases agree on the toolchain.
-  # 3.50.2 is the current stable (Dart 3.14.2). Do not lower this below 3.27:
-  # Flutter renamed the theme data classes there (CardTheme became an
-  # InheritedWidget and CardThemeData took over as the data class), so the
-  # source is not compilable against both sides of that rename.
+  # 3.50.2 is the current stable (Dart 3.14.2) and the version the theme code
+  # was verified against. The source needs at least 3.35: the theme data classes
+  # took their *ThemeData names over 3.27-3.35 (CardThemeData in 3.27,
+  # AppBarThemeData and InputDecorationThemeData in 3.35), and no single source
+  # compiles on both sides of those renames. pubspec.yaml allows >=3.35; this
+  # pin is what CI actually builds with.
   FLUTTER_VERSION: '3.50.2'
 
 jobs:

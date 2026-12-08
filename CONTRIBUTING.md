@@ -21,7 +21,7 @@ flutter pub get
 flutter run -d windows
 ```
 
-Flutter 3.50.2, Visual Studio 2022 or 2026 with the C++ desktop workload. Full detail in
+Flutter 3.35 or newer (CI pins 3.50.2), Visual Studio 2022 or 2026 with the C++ desktop workload. Full detail in
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Branching

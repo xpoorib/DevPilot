@@ -1,0 +1,175 @@
+name: Release
+
+# Builds the Windows installer and attaches it to a GitHub release.
+#
+# Trigger it by pushing a tag, or run it by hand from the Actions tab (which
+# produces the installer as a workflow artifact without publishing a release):
+#
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# A release is only published for tag pushes. Manual runs are for verifying the
+# installer builds, not for shipping.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: '3.50.2'
+  INNO_SETUP_URL: 'https://jrsoftware.org/download.php/is.exe'
+
+permissions:
+  contents: write  # required to create a release and upload assets
+
+jobs:
+  build-installer:
+    name: Build Windows installer
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # The version comes from pubspec.yaml, exactly as the local script does it,
+      # so a tag and the packaged version cannot disagree by accident.
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $line = Select-String -Path pubspec.yaml -Pattern '^version:\s*(.+)$' | Select-Object -First 1
+          if (-not $line) { Write-Error 'No version: line in pubspec.yaml'; exit 1 }
+          $raw = $line.Matches[0].Groups[1].Value.Trim()
+          $semver = ($raw -split '\+')[0]
+          if ($semver -notmatch '^\d+\.\d+\.\d+$') {
+            Write-Error "pubspec version '$raw' does not start with a plain semver"
+            exit 1
+          }
+          "version=$semver" >> $env:GITHUB_OUTPUT
+          Write-Host "Packaging DevPilot $semver (pubspec: $raw)"
+
+      # A tag that disagrees with pubspec.yaml is a mistake worth failing on:
+      # the release title would say one version and the installer another.
+      - name: Check tag matches pubspec
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $expected = "v${{ steps.version.outputs.version }}"
+          if ($tag -ne $expected) {
+            Write-Error "Tag '$tag' does not match pubspec version '$expected'."
+            exit 1
+          }
+          Write-Host "Tag $tag matches pubspec"
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if ! flutter pub get > pub-get.log 2>&1; then
+            cat pub-get.log
+            echo "::error title=pub get failed::$(tail -c 1200 pub-get.log | tr '\n' ' ')"
+            exit 1
+          fi
+
+      # No installer without a tested build.
+      - name: Analyze and test
+        shell: bash
+        run: |
+          flutter analyze --no-fatal-infos --fatal-warnings
+          flutter test
+
+      - name: Build release
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter build windows --release 2>&1 | tee build.log
+          if grep -qiE 'Downloading\.\.\.|sqlite-autoconf|FetchContent.*populate' build.log; then
+            echo "::error title=sqlite was downloaded::The build fetched SQLite instead of using third_party/sqlite3."
+            exit 1
+          fi
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          # winget is available on the runner and keeps the step short; fall back
+          # to the official installer if winget is missing.
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            if (Get-Command winget -ErrorAction SilentlyContinue) {
+              winget install --id JRSoftware.InnoSetup -e --silent `
+                --accept-package-agreements --accept-source-agreements
+            } else {
+              $tmp = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+              Invoke-WebRequest -Uri '${{ env.INNO_SETUP_URL }}' -OutFile $tmp
+              Start-Process -FilePath $tmp -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+            }
+          }
+          if (-not (Test-Path $iscc)) { Write-Error 'ISCC.exe not found after install'; exit 1 }
+          & $iscc /? | Select-Object -First 1
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          ./scripts/build_installer.ps1 -SkipBuild -OutputDir dist
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DevPilot-${{ steps.version.outputs.version }}-windows-x64-setup
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      # Rendered from an actual build so the instructions a user follows match
+      # the files the release contains.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          FLUTTER_PIN: ${{ env.FLUTTER_VERSION }}
+        run: |
+          # Built with string concatenation rather than a here-string: a
+          # here-string terminator must sit at column 0, which a YAML block
+          # scalar cannot express without breaking the indentation.
+          $exe = Get-ChildItem dist -Filter '*.exe' | Select-Object -First 1
+          if (-not $exe) { Write-Error 'No installer found in dist'; exit 1 }
+          $hash = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash
+
+          $lines = @(
+            '### Install',
+            '',
+            'Download `' + $exe.Name + '` and run it. It installs per-user, so no administrator prompt.',
+            '',
+            '| | |',
+            '|---|---|',
+            '| Version | ' + $env:APP_VERSION + ' |',
+            '| SHA-256 | `' + $hash + '` |',
+            '| Built with | Flutter ' + $env:FLUTTER_PIN + ' |',
+            '',
+            'Verify the download before running it:',
+            '',
+            '```powershell',
+            'Get-FileHash .\' + $exe.Name + ' -Algorithm SHA256',
+            '```',
+            '',
+            'This build is **unsigned**, so Windows SmartScreen warns on first run. That is expected; removing the warning needs a code-signing certificate.',
+            '',
+            '### Uninstall',
+            '',
+            'Settings -> Apps -> DevPilot. Your data stays in `%LOCALAPPDATA%\DevPilot` unless you choose to delete it.'
+          )
+          $lines | Out-File -FilePath release-notes.md -Encoding utf8
+
+          gh release create $env:GITHUB_REF_NAME $exe.FullName `
+            --title "DevPilot $env:APP_VERSION" `
+            --notes-file release-notes.md `
+            --verify-tag

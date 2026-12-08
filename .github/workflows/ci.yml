@@ -221,6 +221,19 @@ jobs:
           where.exe cmake 2>/dev/null || true
           flutter build windows --release > build.log 2>&1
           status=$?
+
+          # A successful build does not prove the vendored SQLite was used: a
+          # runner with working egress would satisfy the plugin's FetchContent
+          # download and never touch third_party/. Assert on the log instead, so
+          # a regression back to downloading is caught here rather than by the
+          # first user behind a proxy.
+          if grep -qiE 'Downloading\.\.\.|sqlite-autoconf|FetchContent.*populate' build.log; then
+            echo "::error title=sqlite was downloaded::The build fetched SQLite instead of using third_party/sqlite3. FETCHCONTENT_SOURCE_DIR_SQLITE3 is no longer taking effect."
+            grep -iE 'Downloading|sqlite-autoconf' build.log | head -5
+            exit 1
+          fi
+          echo "::notice title=sqlite vendored::No SQLite download occurred; the amalgamation came from third_party/sqlite3."
+
           tail -40 build.log
           if [ "$status" -ne 0 ]; then
             # Windows jobs run bash here so the same annotation technique works:

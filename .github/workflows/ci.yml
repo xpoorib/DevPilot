@@ -11,8 +11,11 @@ on:
 # the next push. CI here is short enough that parallel runs are harmless.
 env:
   # Pinned so local builds, CI and releases agree on the toolchain.
-  # `3.24.5` resolves to Flutter commit dec2ee5c1f98f8e84a7d5380c05eb8a3d0a81668.
-  FLUTTER_VERSION: '3.24.5'
+  # 3.50.2 is the current stable (Dart 3.14.2). Do not lower this below 3.27:
+  # Flutter renamed the theme data classes there (CardTheme became an
+  # InheritedWidget and CardThemeData took over as the data class), so the
+  # source is not compilable against both sides of that rename.
+  FLUTTER_VERSION: '3.50.2'
 
 jobs:
   analyze-and-test:
@@ -128,12 +131,10 @@ jobs:
 
   build-windows:
     name: Build Windows x64 (compile check)
-    # Pinned, not windows-latest: that image now resolves to Windows Server 2025,
-    # which ships only Visual Studio 2026 (major 18). Flutter 3.24.5 maps major 17
-    # to the "Visual Studio 17 2022" CMake generator and everything else to
-    # "Visual Studio 16 2019", so an image with no VS 17 makes configure fail with
-    # a generator error that names neither the image nor the installed version.
-    # windows-2022 carries VS 17. Flutter only learned to detect VS 18 in 3.39.
+    # Pinned deliberately. Flutter 3.50.2 can detect Visual Studio 2026 (major
+    # 18), but windows-latest resolves to Windows Server 2025 which ships only
+    # VS 18; pinning gives a known toolchain, and the locate step below asserts
+    # the version it actually found rather than assuming one.
     runs-on: windows-2022
     needs: analyze-and-test
     steps:
@@ -205,10 +206,12 @@ jobs:
             exit 1
           }
           Write-Host "Visual Studio $version at $path"
-          # Flutter derives the CMake generator from the major version: 17 means
-          # VS 2022. Anything else falls back to the VS 2019 generator.
+          # Flutter derives the CMake generator from the installation's major
+          # version. 17 is VS 2022 and 18 is VS 2026; both are supported by the
+          # pinned SDK, but the runner image is pinned to 2022, so anything else
+          # means the image changed underneath us.
           if ($version -notmatch '^17\.') {
-            Write-Error "Flutter 3.24.5 needs Visual Studio 17 (2022); found $version"
+            Write-Error "Expected Visual Studio 17 (2022) on windows-2022; found $version"
             exit 1
           }
 

@@ -200,6 +200,22 @@ void main() {
       }
     });
 
+    test('theme data uses the *ThemeData types introduced by the SDK rename', () {
+      // Flutter 3.27 turned CardTheme, DialogTheme, TabBarTheme, AppBarTheme and
+      // InputDecorationTheme into InheritedTheme widgets and moved the data into
+      // *ThemeData classes. ThemeData's parameters were retyped to match, so
+      // constructing the old class names is a compile error, not a warning.
+      // These assertions fail with a readable message instead of an opaque
+      // "can't be assigned" from the compiler after the next SDK bump.
+      for (final theme in <ThemeData>[AppTheme.dark(), AppTheme.light()]) {
+        expect(theme.cardTheme, isA<CardThemeData>());
+        expect(theme.dialogTheme, isA<DialogThemeData>());
+        expect(theme.tabBarTheme, isA<TabBarThemeData>());
+        expect(theme.appBarTheme, isA<AppBarThemeData>());
+        expect(theme.inputDecorationTheme, isA<InputDecorationThemeData>());
+      }
+    });
+
     test('mono text style uses the JetBrains Mono family', () {
       final style = AppTheme.dark().textTheme.mono(size: 13);
       expect(style.fontFamily, AppTheme.monoFamily);

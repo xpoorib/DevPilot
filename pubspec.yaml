@@ -7,8 +7,8 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.5.0 <4.0.0"
-  flutter: ">=3.24.0"
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -36,10 +36,11 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-  # Keep in lockstep with the `test_api` version pinned by flutter_test in the
-  # pinned SDK (3.24.5). Newer `test` releases require test_api 0.7.3+, which
-  # makes the whole dependency graph unsolvable.
+  flutter_lints: ^5.0.0
+  # flutter_test pins test_api exactly, so `test` has to stay inside the range
+  # that test_api allows. On the pinned SDK (3.50.2) flutter_test uses
+  # test_api 0.7.14, which ^1.25.7 still satisfies; a newer `test` would need
+  # test_api 0.7.16+ and make the graph unsolvable again.
   test: ^1.25.7
 
 flutter:

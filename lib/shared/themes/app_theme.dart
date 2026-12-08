@@ -107,7 +107,7 @@ class AppTheme {
         tertiary: colors.info,
       ),
       dividerTheme: DividerThemeData(color: colors.border, thickness: 1, space: 1),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: colors.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
@@ -116,7 +116,7 @@ class AppTheme {
           side: BorderSide(color: colors.border),
         ),
       ),
-      appBarTheme: AppBarTheme(
+      appBarTheme: AppBarThemeData(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -125,7 +125,7 @@ class AppTheme {
         iconTheme: IconThemeData(color: colors.textSecondary, size: 20),
       ),
       iconTheme: IconThemeData(color: colors.textSecondary, size: 20),
-      inputDecorationTheme: InputDecorationTheme(
+      inputDecorationTheme: InputDecorationThemeData(
         filled: true,
         fillColor: colors.surfaceOverlay,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -193,7 +193,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: colors.surfaceRaised,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
@@ -274,7 +274,7 @@ class AppTheme {
         side: BorderSide(color: colors.borderStrong),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         labelColor: colors.textPrimary,
         unselectedLabelColor: colors.textMuted,
         indicatorColor: colors.brand,

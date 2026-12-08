@@ -9,7 +9,7 @@
 Discover · Install · Verify · Switch versions · Manage PATH · Profile projects
 
 [![CI](https://github.com/xpoorib/DevPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/xpoorib/DevPilot/actions/workflows/ci.yml)
-[![Flutter](https://img.shields.io/badge/Flutter-3.24.5-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.2-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?logo=windows&logoColor=white)](#platform-support)
 [![License](https://img.shields.io/badge/license-MIT-8B7BFF)](LICENSE)
 
@@ -172,7 +172,7 @@ flutter pub get
 flutter run -d windows
 ```
 
-Requirements: Flutter 3.24.5 (Dart 3.5), Visual Studio 2022 with the
+Requirements: Flutter 3.50.2 (Dart 3.14), Visual Studio 2022 or 2026 with the
 "Desktop development with C++" workload, Windows 10 1809 or newer.
 
 Full setup, packaging and troubleshooting: **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**

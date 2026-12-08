@@ -13,6 +13,20 @@ All notable changes are documented here. The format follows
   "Fixed" below for why. Candidates for future work are tracked in
   [docs/ROADMAP.md](docs/ROADMAP.md).
 
+### Changed
+
+- **Toolchain moved from Flutter 3.24.5 to 3.50.2 (Dart 3.14.2).** This is a
+  required move, not a preference: Flutter 3.39 is the first release that
+  detects Visual Studio 2026 (major 18), and `windows-latest` now ships only
+  that, so a 3.24.5 build cannot succeed on a current machine. The theme classes
+  were renamed alongside it — `CardTheme`, `DialogTheme`, `TabBarTheme`,
+  `AppBarTheme` and `InputDecorationTheme` are `InheritedTheme` widgets now, and
+  the data classes took the `*ThemeData` names. `lib/shared/themes/app_theme.dart`
+  builds the `*ThemeData` types. There is no source form that compiles against
+  both sides of that rename (`CardThemeData` does not exist at all in 3.24.5),
+  which is why the floor in `pubspec.yaml` moved to Flutter 3.50 / Dart 3.14.
+- `flutter_lints` 4.0 → 5.0.
+
 ### Fixed
 
 - **`flutter build windows` no longer downloads SQLite from `sqlite.org`.**
